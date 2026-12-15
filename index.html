@@ -13,20 +13,35 @@
 <meta name="apple-mobile-web-app-title" content="Bancada">
 <script>
 (function(){
- let installPrompt=null;
- const standalone=()=>window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+ let installPrompt=null,installed=false,ready=false;
+ const dismissKey="bancada-install-dismiss-v2";
+ const standalone=()=>installed||window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+ const isiOS=()=>/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ function dismissed(){try{return sessionStorage.getItem(dismissKey)==="1"}catch{return false}}
+ function dismiss(){try{sessionStorage.setItem(dismissKey,"1")}catch{}document.getElementById("pwa-offer").hidden=true}
  function syncInstall(){
-  const b=document.getElementById("pwa-install");
-  if(b)b.hidden=standalone();
+  if(!ready)return;
+  const active=!standalone(),b=document.getElementById("pwa-install"),offer=document.getElementById("pwa-offer");
+  b.hidden=!active;offer.hidden=!active||dismissed();
+ }
+ async function requestInstall(){
+  if(standalone()){syncInstall();return}
+  if(installPrompt){
+   const prompt=installPrompt;installPrompt=null;
+   try{await prompt.prompt();const choice=await prompt.userChoice;if(choice.outcome==="accepted")installed=true;dismiss();syncInstall();return}catch{}
+  }
+  const help=document.getElementById("pwa-help");
+  help.textContent=isiOS()?"No Safari, toque em Compartilhar (quadrado com seta), depois Adicionar à Tela de Início e confirme em Adicionar.":"Abra o menu ⋮ do Chrome, escolha Instalar aplicativo ou Adicionar à tela inicial e confirme. Se não aparecer, abra o endereço diretamente no Chrome e recarregue a página.";
+  document.getElementById("pwa-offer").hidden=false;help.hidden=false;
  }
  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;syncInstall()});
- window.addEventListener("appinstalled",()=>{installPrompt=null;syncInstall()});
+ window.addEventListener("appinstalled",()=>{installed=true;installPrompt=null;syncInstall()});
  document.addEventListener("DOMContentLoaded",()=>{
-  syncInstall();
-  document.getElementById("pwa-install").addEventListener("click",async()=>{
-   if(installPrompt){const prompt=installPrompt;installPrompt=null;await prompt.prompt();await prompt.userChoice;syncInstall()}
-   else alert(/iPhone|iPad|iPod/i.test(navigator.userAgent)?"No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.":"No menu do navegador, escolha Instalar aplicativo ou Adicionar à tela inicial. Se a opção ainda não aparecer, recarregue a página.");
-  });
+  ready=true;syncInstall();
+  document.getElementById("pwa-install").addEventListener("click",requestInstall);
+  document.getElementById("pwa-accept").addEventListener("click",requestInstall);
+  document.getElementById("pwa-dismiss").addEventListener("click",dismiss);
+  const media=window.matchMedia("(display-mode: standalone)");media.addEventListener?.("change",syncInstall);
   const status=document.getElementById("pwa-network");
   const syncNetwork=()=>{status.hidden=navigator.onLine;status.textContent=navigator.onLine?"":"Offline · dados neste aparelho"};
   window.addEventListener("online",syncNetwork);window.addEventListener("offline",syncNetwork);syncNetwork();
@@ -225,11 +240,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media screen and (max-width:680px){nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;position:relative;top:auto}nav button{font-size:11px;min-height:43px;padding:4px 1px;line-height:1.2}nav button span{display:block;margin:auto}.dashboard-metrics button{min-height:80px}.queue-tools select{flex:1}.order-meta .btn{margin-left:0}.order-meta>div{flex:1 1 100px}}
 @media print{.qr-label{margin:0;max-width:55mm;border:1px solid #aaa;border-radius:0}.asset-qr{width:35mm;height:35mm}}
 @media screen{.pwa-install{font-size:12px;min-height:36px;padding:6px 9px;white-space:nowrap}.pwa-network{margin-bottom:10px;padding:8px 12px;border-radius:8px;background:var(--warm);color:var(--wait-ink);font-size:12px;font-weight:650}}
-@media screen and (max-width:480px){.pwa-install span{display:none}.pwa-install{min-width:34px;min-height:38px}.header-controls{gap:4px}}
+@media screen{
+.pwa-install{gap:5px}
+.pwa-offer{position:fixed;z-index:4;bottom:calc(16px + env(safe-area-inset-bottom,0px));right:16px;width:min(390px,calc(100% - 32px));background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 12px 40px #0005}
+.pwa-offer-head{display:flex;gap:12px;align-items:center}.pwa-offer-head img{border-radius:11px;flex:none}.pwa-offer-head p{font-size:13px;color:var(--muted);margin-top:4px}
+.pwa-offer-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:13px}.pwa-offer-actions .btn{min-height:42px}
+}
+@media screen and (max-width:480px){header .inner{flex-wrap:wrap;gap:7px}.header-controls{gap:4px;flex-wrap:wrap;justify-content:flex-end}.pwa-install{font-size:11px;min-height:38px;padding:5px 7px}.pwa-offer{bottom:calc(12px + env(safe-area-inset-bottom,0px));right:12px;width:calc(100% - 24px)}}
+@media print{.pwa-offer{display:none!important}}
 </style>
 </head>
 <body>
-<header><div class="inner"><div class="brand"><span class="mark" aria-hidden="true">B</span>Bancada</div><div class="header-controls"><button type="button" id="pwa-install" class="btn pwa-install" hidden title="Instalar aplicativo" aria-label="Instalar aplicativo">↓ <span>Instalar</span></button><span class="demo">Demonstração</span><div class="theme-switch" role="group" aria-label="Tema visual"><button type="button" data-theme-choice="light" aria-pressed="true" title="Tema claro"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Claro</button><button type="button" data-theme-choice="dark" aria-pressed="false" title="Tema escuro"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/></svg>Escuro</button></div></div></div></header>
+<header><div class="inner"><div class="brand"><span class="mark" aria-hidden="true">B</span>Bancada</div><div class="header-controls"><button type="button" id="pwa-install" class="btn primary pwa-install" hidden title="Instalar aplicativo" aria-label="Instalar aplicativo"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Instalar app</span></button><span class="demo">Demonstração</span><div class="theme-switch" role="group" aria-label="Tema visual"><button type="button" data-theme-choice="light" aria-pressed="true" title="Tema claro"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Claro</button><button type="button" data-theme-choice="dark" aria-pressed="false" title="Tema escuro"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/></svg>Escuro</button></div></div></div></header>
+<aside id="pwa-offer" class="pwa-offer" aria-label="Instalar Bancada de Placas" hidden><div class="pwa-offer-head"><img src="/icon-192.png" alt="" width="48" height="48"><div><h3>Instale o Bancada de Placas</h3><p>Tenha o aplicativo na tela inicial e acesse seus registros até sem internet.</p></div></div><p id="pwa-help" class="hint" role="status" hidden></p><div class="pwa-offer-actions"><button type="button" class="btn ghost" id="pwa-dismiss">Agora não</button><button type="button" class="btn primary" id="pwa-accept">Instalar agora</button></div></aside>
 <div class="layout">
 <nav aria-label="Menu principal">
 <button data-v="dashboard"><span aria-hidden="true">▦</span> Visão geral</button><button data-v="fila"><span aria-hidden="true">▤</span> Ordens</button><button data-v="catalogo"><span aria-hidden="true">▣</span> Placas</button><button data-v="modelos"><span aria-hidden="true">▧</span> Modelos e peças</button><button data-v="compras"><span aria-hidden="true">▰</span> Compras</button><button data-v="historico"><span aria-hidden="true">◷</span> Histórico</button><button data-v="relatorios"><span aria-hidden="true">▥</span> Relatórios</button><button data-v="config"><span aria-hidden="true">⚙</span> Configurações</button>
