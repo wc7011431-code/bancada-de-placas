@@ -248,17 +248,67 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 @media screen and (max-width:480px){header .inner{flex-wrap:wrap;gap:7px}.header-controls{gap:4px;flex-wrap:wrap;justify-content:flex-end}.pwa-install{font-size:11px;min-height:38px;padding:5px 7px}.pwa-offer{bottom:calc(12px + env(safe-area-inset-bottom,0px));right:12px;width:calc(100% - 24px)}}
 @media print{.pwa-offer{display:none!important}}
+
+/* Responsive navigation: desktop sidebar and mobile bottom bar. */
+.mobile-nav,.mobile-menu{display:none}
+@media screen{
+.desktop-nav button{display:flex;align-items:center;gap:9px;min-height:44px;text-align:left}
+.desktop-nav button svg{width:19px;height:19px;flex:none}
+.desktop-nav button span{display:inline;width:auto;margin:0;text-align:left}
+}
+@media screen and (max-width:760px){
+header{padding:10px 14px}
+header .inner{flex-wrap:wrap;justify-content:space-between}
+.brand{font-size:19px}
+.header-controls{margin-left:auto}
+.header-controls .demo{display:none}
+.layout{display:block;max-width:100%;padding:12px 13px calc(88px + env(safe-area-inset-bottom,0px))}
+.desktop-nav{display:none!important}
+.mobile-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;inset:auto 0 0;z-index:7;margin:0;padding:6px 5px calc(7px + env(safe-area-inset-bottom,0px));gap:3px;background:var(--header);border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:0 -4px 18px #0001}
+.mobile-nav button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:53px;min-width:0;padding:5px 1px;text-align:center;font-size:10px;font-weight:650;color:var(--muted);border-radius:10px;background:transparent}
+.mobile-nav button svg{width:23px;height:23px;flex:none}
+.mobile-nav button span{display:block;margin:0;width:auto;text-align:center;white-space:nowrap}
+.mobile-nav button[aria-current=page],.mobile-nav button[aria-expanded=true]{color:var(--green);background:var(--mint)}
+.mobile-menu:not([hidden]){display:block;position:fixed;inset:0;z-index:12}
+.mobile-scrim{position:absolute;inset:0;border:0;background:var(--overlay);width:100%;height:100%;touch-action:none}
+.mobile-sheet{position:absolute;bottom:0;left:0;right:0;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:80dvh;overflow:auto;box-shadow:0 -8px 30px #0004}
+.mobile-handle{width:36px;height:4px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.mobile-sheet nav{display:grid;grid-template-columns:1fr;gap:6px;position:static;margin:0;padding:0;background:none;border:0}
+.mobile-sheet nav button{display:flex;gap:12px;align-items:center;text-align:left;font-size:15px;min-height:52px;padding:10px 12px;background:var(--subtle);border-radius:10px}
+.mobile-sheet nav button svg{width:23px;height:23px;flex:none;color:var(--green)}
+.mobile-sheet nav button span{display:inline;width:auto;margin:0;text-align:left}
+.mobile-sheet nav button[aria-current=page]{background:var(--mint);color:var(--green)}
+.pwa-offer,.toast{bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:9}
+.hero{padding:15px;margin-bottom:12px;gap:10px}
+.hero h1{font-size:27px;line-height:1.15}
+.hero p{font-size:13px}
+.hero .kicker{font-size:10px;margin-bottom:6px}
+.dashboard-metrics{gap:8px}
+.dashboard-metrics button{min-height:76px;padding:10px 12px}
+.dashboard-metrics .metric small{font-size:12px;line-height:1.3}
+.dashboard-metrics .metric b{font-size:25px}
+.section{margin-top:14px}
+.panel{padding:12px}
+.grid,.board-grid{grid-template-columns:minmax(0,1fr)}
+.kanban{grid-template-columns:minmax(0,1fr)}
+.kanban:not(.single) .lane.is-empty{display:none}
+img,svg{max-width:100%}
+body{overscroll-behavior-y:none}
+}
+@media screen and (min-width:761px) and (max-width:1000px){.layout{grid-template-columns:170px minmax(0,1fr);gap:16px;padding:18px 16px 32px}.desktop-nav{padding:6px}.desktop-nav button{font-size:13px;padding:10px 7px}.dashboard-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.mobile-nav,.mobile-menu{display:none!important}}
+
 </style>
 </head>
 <body>
 <header><div class="inner"><div class="brand"><span class="mark" aria-hidden="true">B</span>Bancada</div><div class="header-controls"><button type="button" id="pwa-install" class="btn primary pwa-install" hidden title="Instalar aplicativo" aria-label="Instalar aplicativo"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Instalar app</span></button><span class="demo">Demonstração</span><div class="theme-switch" role="group" aria-label="Tema visual"><button type="button" data-theme-choice="light" aria-pressed="true" title="Tema claro"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Claro</button><button type="button" data-theme-choice="dark" aria-pressed="false" title="Tema escuro"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/></svg>Escuro</button></div></div></div></header>
 <aside id="pwa-offer" class="pwa-offer" aria-label="Instalar Bancada de Placas" hidden><div class="pwa-offer-head"><img src="/icon-192.png" alt="" width="48" height="48"><div><h3>Instale o Bancada de Placas</h3><p>Tenha o aplicativo na tela inicial e acesse seus registros até sem internet.</p></div></div><p id="pwa-help" class="hint" role="status" hidden></p><div class="pwa-offer-actions"><button type="button" class="btn ghost" id="pwa-dismiss">Agora não</button><button type="button" class="btn primary" id="pwa-accept">Instalar agora</button></div></aside>
 <div class="layout">
-<nav aria-label="Menu principal">
-<button data-v="dashboard"><span aria-hidden="true">▦</span> Visão geral</button><button data-v="fila"><span aria-hidden="true">▤</span> Ordens</button><button data-v="catalogo"><span aria-hidden="true">▣</span> Placas</button><button data-v="modelos"><span aria-hidden="true">▧</span> Modelos e peças</button><button data-v="compras"><span aria-hidden="true">▰</span> Compras</button><button data-v="historico"><span aria-hidden="true">◷</span> Histórico</button><button data-v="relatorios"><span aria-hidden="true">▥</span> Relatórios</button><button data-v="config"><span aria-hidden="true">⚙</span> Configurações</button>
-</nav>
+<nav class="desktop-nav" aria-label="Menu principal"><button type="button" data-v="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Visão geral</span></button><button type="button" data-v="fila"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4"/></svg><span>Ordens</span></button><button type="button" data-v="catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><span>Placas</span></button><button type="button" data-v="modelos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Modelos e peças</span></button><button type="button" data-v="compras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Compras</span></button><button type="button" data-v="historico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 3 7M3 4v8h8M12 7v5l4 2"/></svg><span>Histórico</span></button><button type="button" data-v="relatorios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V6m5 10V9"/></svg><span>Relatórios</span></button><button type="button" data-v="config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.4-2 .9-2.2-1.2-2.1 2.1 1.2 2.2-.9 2L1 12l.4 2.9 2.5.6.9 2-1.2 2.2 2.1 2.1 2.2-1.2 2 .9L10 24m4-21 .6 2.4 2 .9 2.2-1.2 2.1 2.1-1.2 2.2.9 2L23 12l-.4 2.9-2.5.6-.9 2 1.2 2.2-2.1 2.1-2.2-1.2-2 .9L14 24" transform="translate(1 0) scale(.92 .88)"/></svg><span>Configurações</span></button></nav>
 <main><div id="pwa-network" class="pwa-network" role="status" hidden></div><div id="app"></div></main>
 </div>
+<nav class="mobile-nav" aria-label="Navegação do celular"><button type="button" data-v="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Início</span></button><button type="button" data-v="fila"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4"/></svg><span>Ordens</span></button><button type="button" data-v="catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><span>Placas</span></button><button type="button" data-v="compras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Compras</span></button><button type="button" id="mobile-more" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span>Mais</span></button></nav>
+<div id="mobile-menu" class="mobile-menu" hidden><button type="button" class="mobile-scrim" aria-label="Fechar menu"></button><section class="mobile-sheet" role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title"><div class="mobile-handle"></div><div class="heading"><h2 id="mobile-menu-title">Mais opções</h2><button type="button" id="mobile-close" class="btn ghost" aria-label="Fechar menu">✕</button></div><nav aria-label="Outras seções"><button type="button" data-v="modelos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Modelos e peças</span></button><button type="button" data-v="historico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 3 7M3 4v8h8M12 7v5l4 2"/></svg><span>Histórico</span></button><button type="button" data-v="relatorios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V6m5 10V9"/></svg><span>Relatórios</span></button><button type="button" data-v="config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.4-2 .9-2.2-1.2-2.1 2.1 1.2 2.2-.9 2L1 12l.4 2.9 2.5.6.9 2-1.2 2.2 2.1 2.1 2.2-1.2 2 .9L10 24m4-21 .6 2.4 2 .9 2.2-1.2 2.1 2.1-1.2 2.2.9 2L23 12l-.4 2.9-2.5.6-.9 2 1.2 2.2-2.1 2.1-2.2-1.2-2 .9L14 24" transform="translate(1 0) scale(.92 .88)"/></svg><span>Configurações</span></button></nav></section></div>
 <dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
 <div id="toast" class="toast" role="status"></div>
 <section id="print" class="print-only" aria-hidden="true"></section>
@@ -552,8 +602,30 @@ function settingsScreen(){
  <section class="panel"><h2>Armazenamento</h2><p class="hint">${local?"Os dados são salvos neste navegador.":"O armazenamento está indisponível; exporte um backup antes de fechar."}</p><p class="muted">Google Drive, sincronização entre dispositivos e contas de usuário ainda não estão conectados.</p></section></div>`;
 }
 
+
+function closeMobileMenu(restoreFocus=false){
+ const panel=document.getElementById("mobile-menu"),trigger=document.getElementById("mobile-more");
+ if(!panel||!trigger)return;
+ const wasOpen=!panel.hidden;panel.hidden=true;trigger.setAttribute("aria-expanded","false");
+ if(restoreFocus&&wasOpen)trigger.focus();
+}
+function initMobileMenu(){
+ const panel=document.getElementById("mobile-menu"),trigger=document.getElementById("mobile-more");
+ trigger.addEventListener("click",()=>{if(!panel.hidden){closeMobileMenu(true);return}panel.hidden=false;trigger.setAttribute("aria-expanded","true");document.getElementById("mobile-close").focus()});
+ document.getElementById("mobile-close").addEventListener("click",()=>closeMobileMenu(true));
+ panel.querySelector(".mobile-scrim").addEventListener("click",()=>closeMobileMenu(true));
+ document.addEventListener("keydown",e=>{
+  if(panel.hidden)return;
+  if(e.key==="Escape"){e.preventDefault();closeMobileMenu(true)}
+  if(e.key==="Tab"){const items=[...panel.querySelectorAll(".mobile-sheet button")],first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+ });
+ window.matchMedia("(max-width: 760px)").addEventListener?.("change",()=>closeMobileMenu());
+}
+
 function render(){
- document.querySelectorAll("nav button").forEach(b=>{const active=b.dataset.v===(view==="ordem"?"fila":view);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+ const current=view==="ordem"?"fila":view;
+ document.querySelectorAll("nav button[data-v]").forEach(b=>{if(b.dataset.v===current)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+ const more=document.getElementById("mobile-more");if(more){if(["modelos","historico","relatorios","config"].includes(current))more.setAttribute("aria-current","page");else more.removeAttribute("aria-current")}
  const pages={dashboard,compras:purchases,catalogo:catalog,modelos:modelsScreen,relatorios:reportScreen,config:settingsScreen,ordem:orderScreen,fila:()=>queue(false),historico:()=>queue(true)};
  app.innerHTML=(pages[view]||dashboard)()+`<p class="footer">${local?"Armazenamento local · Dados deste navegador.":"Dados temporários · Exporte um backup antes de fechar."}</p>`;
  const search=document.getElementById("search");
@@ -757,7 +829,7 @@ document.addEventListener("change",e=>{
 });
 document.addEventListener("click",e=>{
  const t=e.target.closest("[data-a],[data-v]");if(!t)return;
- if(t.dataset.v){go(t.dataset.v);return}
+ if(t.dataset.v){closeMobileMenu();go(t.dataset.v);return}
  const {a,x}=t.dataset,o=order(osId);
  const findReq=()=>o.parts.find(i=>i.id===x);
  switch(a){
@@ -920,6 +992,7 @@ document.addEventListener("click",e=>{
 });
 for(const r of pending())selected.add(String(r.o.id));
 const linkedPlate=new URLSearchParams(location.search).get("placa");if(linkedPlate){view="catalogo";boardQuery=linkedPlate}
+initMobileMenu();
 render();
 </script>
 </body>
