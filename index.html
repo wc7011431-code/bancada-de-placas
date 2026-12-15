@@ -298,6 +298,21 @@ body{overscroll-behavior-y:none}
 @media screen and (min-width:761px) and (max-width:1000px){.layout{grid-template-columns:170px minmax(0,1fr);gap:16px;padding:18px 16px 32px}.desktop-nav{padding:6px}.desktop-nav button{font-size:13px;padding:10px 7px}.dashboard-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.mobile-nav,.mobile-menu{display:none!important}}
 
+@media screen{
+.dashboard-stage.stage-analysis{--stage:#2563eb;--stage-text:#1d4ed8;--stage-track:#dbeafe}
+.dashboard-stage.stage-repair{--stage:#ea580c;--stage-text:#c2410c;--stage-track:#ffedd5}
+.dashboard-stage.stage-test{--stage:#16a34a;--stage-text:#15803d;--stage-track:#dcfce7}
+.dashboard-stage.stage-waiting{--stage:#ca8a04;--stage-text:#854d0e;--stage-track:#fef3c7}
+:root[data-theme="dark"] .dashboard-stage.stage-analysis{--stage:#60a5fa;--stage-text:#93c5fd;--stage-track:#233c5b}
+:root[data-theme="dark"] .dashboard-stage.stage-repair{--stage:#fb923c;--stage-text:#fdba74;--stage-track:#493321}
+:root[data-theme="dark"] .dashboard-stage.stage-test{--stage:#4ade80;--stage-text:#86efac;--stage-track:#203e31}
+:root[data-theme="dark"] .dashboard-stage.stage-waiting{--stage:#facc15;--stage-text:#fde047;--stage-track:#41391e}
+.dashboard-stage .progress{height:10px;background:var(--stage-track);border-radius:999px}
+.dashboard-stage .progress span{background:var(--stage);border-radius:999px}
+.dashboard-stage .heading strong{color:var(--stage-text);font-variant-numeric:tabular-nums}
+.dashboard-stage .heading small{display:flex;align-items:center;gap:7px}
+.stage-dot{width:8px;height:8px;border-radius:50%;background:var(--stage);display:inline-block;flex:none}
+}
 </style>
 </head>
 <body>
@@ -585,7 +600,7 @@ function dashboard(){
  const stats=[["Placas cadastradas",data.boards.length,"catalogo"],["Ordens abertas",opened.length,"fila"],["Aguardando peças",opened.filter(o=>o.status==="Aguardando peça").length,"compras"],["Reparos concluídos",done,"historico"]];
  return hero("MANUTENÇÃO","Visão geral","Acompanhe os indicadores da sua bancada.",btn("+ Abrir ordem","neworder","","primary")+btn("+ Placa","newboard"))+
  `<div class="dashboard-metrics">${stats.map(([t,n,v])=>`<button class="metric" data-v="${v}"><small>${esc(t)}</small><b>${n}</b></button>`).join("")}</div>
- <div class="grid section"><section class="panel"><div class="heading"><h2>Ordens em andamento</h2></div>${lanes.map(l=>{const n=opened.filter(o=>laneOf(o.status)===l.key).length;return `<div class="spaced"><div class="heading"><small>${esc(l.title)}</small><strong>${n}</strong></div><div class="progress"><span style="width:${opened.length?n/opened.length*100:0}%"></span></div></div>`}).join("")}</section>
+ <div class="grid section"><section class="panel"><div class="heading"><h2>Ordens em andamento</h2></div>${lanes.map(l=>{const n=opened.filter(o=>laneOf(o.status)===l.key).length;return `<div class="spaced dashboard-stage stage-${esc(l.key)}"><div class="heading"><small><span class="stage-dot" aria-hidden="true"></span>${esc(l.title)}</small><strong>${n}</strong></div><div class="progress" role="progressbar" aria-label="${esc(l.title)}" aria-valuemin="0" aria-valuemax="${Math.max(1,opened.length)}" aria-valuenow="${n}"><span style="width:${opened.length?n/opened.length*100:0}%"></span></div></div>`}).join("")}</section>
  <section class="panel"><h2>Indicadores</h2><div class="metrics section"><div class="metric"><small>Concluídas / total</small><b>${data.orders.length?Math.round(done/data.orders.length*100):0}%</b></div><div class="metric"><small>Urgentes</small><b>${opened.filter(o=>priorityOf(o)==="Urgente").length}</b></div><div class="metric"><small>Vencidas</small><b>${opened.filter(overdue).length}</b></div></div><p class="hint">Os indicadores refletem os registros deste navegador.</p></section></div>
  <div class="section heading"><h2>Próximas ações</h2>${btn("Todas as ordens","gotofila")}</div><div class="stack">${opened.slice().sort(sortPriority).slice(0,6).map(o=>`<button class="job panel" data-a="open" data-x="${esc(o.id)}"><span class="id">${esc(o.board)}</span><span><small class="mono">${orderNo(o.id)}</small><strong>${esc(label(o.board))}</strong></span><span>${priorityBadge(o)} ${badge(o.status)}</span><span class="note muted">${esc(o.next||o.defect)}${o.due?" · Prazo "+esc(formatDate(o.due)):""}</span></button>`).join("")||empty("Nenhuma ordem aberta.")}</div>`;
 }
