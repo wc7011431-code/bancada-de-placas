@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#122824">
+<title>Bancada · Controle de manutenção</title>
+<style>
+:root{--ink:#142b25;--muted:#51655c;--green:#225b46;--dark:#122824;--paper:#f7f8f3;--white:#fff;--line:#dbe2d9;--mint:#e3eee2;--lime:#e6efb6;--warm:#f9ebcc;--red:#8a3e36;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 system-ui,-apple-system,sans-serif}button,input,select,textarea{font:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:var(--green);overflow-wrap:anywhere}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #659e71;outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5.5vw,53px);line-height:1.05;letter-spacing:-.056em}h2{font-size:21px;letter-spacing:-.035em}h3{font-size:16px}small,.muted{color:var(--muted)}.mono{font-family:var(--mono);font-size:12px}header{background:var(--dark);color:white;padding:16px 24px}header .inner{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;gap:10px;align-items:center;font-weight:780;letter-spacing:-.035em;font-size:23px}.mark{display:grid;place-items:center;width:33px;height:33px;background:var(--lime);color:var(--dark);border-radius:8px;font:800 17px var(--mono)}.demo{color:#dfe9de;border:1px solid #587167;border-radius:30px;padding:4px 10px;font-size:11px}.inner,main{max-width:1100px;margin:auto}.layout{display:grid;grid-template-columns:165px minmax(0,1fr);gap:32px;max-width:1100px;margin:auto;padding:28px 24px 40px}nav{display:flex;flex-direction:column;gap:6px;align-self:start;position:sticky;top:20px}nav button{text-align:left;background:transparent;border:0;border-radius:9px;padding:11px 12px;color:var(--muted);font-weight:620;min-height:44px}nav button[aria-current=page]{background:var(--mint);color:var(--dark)}main{width:100%;min-width:0}.hero{background:var(--mint);border:1px solid #d0dfd0;border-radius:18px;padding:27px;display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:18px}.hero p{margin-top:8px;color:var(--muted)}.kicker{font:700 11px var(--mono);letter-spacing:.13em;color:var(--green);margin-bottom:10px}.btn{border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:9px;padding:9px 13px;font-weight:650;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:5px;line-height:1.2}.btn.primary{background:var(--dark);color:white;border-color:var(--dark)}.btn.ghost{background:transparent}.btn:hover{filter:brightness(.95)}.bar,.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.toolbar{margin:15px 0}.toolbar input{flex:1;min-width:150px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{background:white;border:1px solid var(--line);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column}.metric b{font:700 26px var(--mono);letter-spacing:-.08em}.metric small{font-size:12px}.stack{display:grid;gap:10px}.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:16px}.job{width:100%;color:inherit;display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;text-align:left;align-items:start}.job:hover{border-color:#8aa891}.id{background:var(--paper);border-radius:8px;padding:8px 4px;text-align:center;font:700 19px var(--mono);overflow-wrap:anywhere}.job .note{grid-column:2/-1;margin-top:-6px}.tag{display:inline-block;border-radius:30px;font-size:11px;font-weight:700;background:var(--mint);padding:4px 9px;white-space:nowrap}.tag.wait{background:var(--warm);color:#704c20}.tag.fail{background:#f6e3df;color:var(--red)}.job small{display:block}.section{margin-top:20px}.heading{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-bottom:10px}.tabs{margin:15px 0;display:flex;gap:5px;overflow:auto;border-bottom:1px solid var(--line)}.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px;min-height:44px;white-space:nowrap;color:var(--muted);font-weight:680}.tabs button[aria-selected=true]{border-color:var(--green);color:var(--dark)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photos img,.model-image{width:100%;height:145px;object-fit:contain;background:#ecf0e9;border-radius:8px}.photos a{display:block}.spaced{margin:9px 0}.field{display:grid;gap:4px;font-weight:620;margin:0 0 11px}.field small{font-weight:400}input,select,textarea{width:100%;min-height:44px;padding:9px 11px;border:1px solid #b7c6ba;border-radius:8px;background:white;color:var(--ink);font-size:16px}textarea{min-height:79px;resize:vertical}.toolbar select{width:auto;max-width:100%}.check{display:flex;gap:7px;align-items:center}.check input,input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--green)}.scroll{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;background:white}th,td{padding:10px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#edf2eb;color:#375347;font-size:12px}td{font-size:13px}tr:last-child td{border-bottom:0}.nowrap{white-space:nowrap}.offer{padding:12px;background:#f3f6ef;border-radius:10px;margin-top:8px}.empty{padding:20px;border:1px dashed #aebeb1;border-radius:10px;color:var(--muted)}.hint{font-size:13px;color:var(--muted);margin:9px 0}.sep{border:0;border-top:1px solid var(--line);margin:14px 0}.linkbtn{background:none;border:0;color:var(--green);font-weight:680;text-decoration:underline;padding:7px 0}.toast{position:fixed;right:16px;bottom:16px;z-index:5;background:var(--dark);color:white;padding:12px 14px;max-width:calc(100vw - 32px);border-radius:9px}.toast:empty{display:none}dialog{color:var(--ink);width:min(540px,calc(100% - 24px));max-height:90dvh;overflow:auto;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 20px 60px #142b2540}dialog::backdrop{background:#10231fb0}.err{color:var(--red);font-size:13px}.print-only{display:none}.footer{margin-top:22px;font-size:12px;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:680px){header{padding:11px 14px}.layout{display:block;padding:0 13px 28px}nav{flex-direction:row;position:sticky;top:0;z-index:3;background:var(--paper);justify-content:space-between;gap:0;padding:7px 0;margin-bottom:10px;border-bottom:1px solid var(--line)}nav button{flex:1;text-align:center;font-size:12px;padding:7px 4px}.hero{padding:16px;align-items:start;flex-wrap:wrap;gap:12px;border-radius:13px}.hero p{font-size:13px}.metrics{gap:6px}.metric{padding:9px 7px}.metric b{font-size:23px}.metric small{font-size:10px}.panel{padding:12px}.job{grid-template-columns:46px minmax(0,1fr);gap:5px 9px}.job .tag{grid-column:2;justify-self:start}.job .note{margin:0;grid-column:2}.job h3{font-size:15px}.job .note{font-size:13px}.grid{grid-template-columns:1fr}.toolbar input{min-width:100%}.toolbar select{flex:1}.photos img{height:110px}h2{font-size:20px}th,td{padding:8px}.toast{bottom:12px}}
+@media print{body{background:white;color:#111}header,.layout,dialog,.toast{display:none!important}.print-only{display:block}table,th,td{border:1px solid #ccc}tr{break-inside:avoid}.print-only h1{font-size:24px}.print-only h2{margin-top:18px}.print-only a{font-size:10px}}
+.board-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:12px}
+.board-card{display:flex;flex-direction:column;gap:11px}
+.board-card .heading{margin:0}
+.board-title{display:flex;gap:10px;align-items:center}
+.board-title .id{min-width:46px}
+.board-card .bar{margin-top:auto}
+.workflow{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:12px 0}
+.workflow li{font-size:11px;border:1px solid var(--line);background:white;border-radius:20px;padding:6px 10px;color:var(--muted)}
+.workflow li[aria-current=step]{background:var(--dark);color:white;border-color:var(--dark);font-weight:700}
+.action-panel{margin:12px 0}.action-panel .bar{margin-top:9px}
+.next{margin-top:10px}
+@media(max-width:680px){.board-grid{grid-template-columns:1fr}.workflow{gap:4px}.workflow li{padding:5px 8px}.action-panel .bar{align-items:stretch}.action-panel .btn{flex:1 1 auto}.job small{margin-bottom:3px}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}.tabs button{font-size:13px;padding:8px 3px}}
+.board-switch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.board-filter{appearance:none;border:1px solid var(--line);background:white;color:var(--ink);border-radius:11px;text-align:left;padding:9px 11px;min-height:55px;display:flex;align-items:center;justify-content:space-between;gap:5px;font-weight:700;font-size:12px;line-height:1.25}
+.board-filter b,.lane-count{font:700 16px var(--mono)}
+.board-filter[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:white}
+.board-filter[aria-pressed=false]:hover{background:var(--mint)}
+.queue-tools{display:flex;align-items:center;gap:8px;margin-bottom:11px}
+.queue-tools input{flex:1;min-width:0}
+.queue-tools .btn{white-space:nowrap}
+.kanban{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;align-items:start}
+.kanban.single{grid-template-columns:minmax(0,1fr)}
+.kanban.single .lane-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.lane{min-width:0;background:#eef2eb;border:1px solid var(--line);border-radius:13px;padding:8px}
+.lane.waiting{background:#f5f0e2}
+.lane-header{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 3px 8px}
+.lane-header h2{font-size:14px;letter-spacing:-.015em}
+.lane-count{font-size:12px;min-width:21px;text-align:center;background:white;border-radius:5px;padding:2px}
+.lane-cards{display:grid;gap:7px}
+.kan-card{min-width:0;background:white;border:1px solid var(--line);border-radius:9px;padding:9px;display:grid;gap:8px}
+.kan-open{display:flex;gap:7px;align-items:center;font:inherit;color:inherit;text-align:left;background:none;border:0;padding:0;width:100%;min-width:0;min-height:44px}
+.kan-open .id{min-width:35px;font-size:15px}
+.kan-name{display:grid;min-width:0;overflow-wrap:anywhere;line-height:1.25}
+.kan-name .mono{margin-bottom:3px;font-size:10px}
+.kan-card p{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.card-actions{display:grid;gap:5px;margin-top:auto}
+.card-actions .btn{font-size:12px;padding:6px;min-height:39px}
+.lane .empty{padding:10px;font-size:12px}
+.board-empty{margin-top:9px}
+@media(max-width:850px) and (min-width:681px){.kanban{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.board-switch{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.board-filter:first-child{grid-column:1/-1}.board-filter{min-height:39px;padding:7px 9px}
+.queue-tools{flex-wrap:wrap}.queue-tools input{flex:1 0 100%}.queue-tools .btn{min-height:38px;padding:8px 10px;font-size:12px}
+.kanban{grid-template-columns:1fr;gap:8px}.kanban:not(.single) .lane.is-empty{display:none}
+.kan-card{grid-template-columns:minmax(0,1fr);padding:10px;gap:6px}
+.kan-name strong{font-size:15px}.kan-card p{font-size:13px}
+.card-actions{grid-template-columns:1fr auto}.card-actions .btn{min-height:42px}
+}
+@media(max-width:340px){.card-actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="inner"><div class="brand"><span class="mark" aria-hidden="true">B</span>Bancada</div><span class="demo">Demonstração</span></div></header>
+<div class="layout">
+<nav aria-label="Menu principal">
+<button data-v="fila">Ordens</button><button data-v="compras">Compras</button><button data-v="catalogo">Placas</button><button data-v="historico">Histórico</button>
+</nav>
+<main id="app"></main>
+</div>
+<dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
+<div id="toast" class="toast" role="status"></div>
+<section id="print" class="print-only" aria-hidden="true"></section>
+<script>
+"use strict";
+const KEY="bancada-placas-demo-v1";
+const statuses=["Recebida","Em análise","Em reparo","Aguardando peça","Aguardando outra ação","Em teste","Finalizada"];
+const seed={
+ email:"",
+ models:[{id:"rx",name:"Comunicação RX/TX",rev:"Rev. A",preset:"IHM perde comunicação",check:"Alimentação de 3,3 V",bom:[{ref:"C11",part:"cap22"},{ref:"U2",part:"reg33"}]},
+ {id:"forno",name:"Controladora de forno",rev:"Rev. B",preset:"Conferir disparos",check:"Pulsos R, S e T",bom:[{ref:"C23",part:"cap22"}]}],
+ parts:[{id:"cap22",name:"Capacitor 22 µF / 16 V / 1206",code:"EX-CAP22",offers:[{id:"lc",seller:"LCSC",sku:"EX-CAP22",url:""},{id:"ml",seller:"Mercado Livre",sku:"EX-ML22",url:""}]},
+ {id:"reg33",name:"Regulador 3,3 V / SOT-223",code:"EX-REG33",offers:[{id:"lc2",seller:"LCSC",sku:"EX-REG33",url:""}]}],
+ boards:[{id:"02",model:"rx",location:"Gaveta 2"},{id:"03",model:"rx",location:"Gaveta 2"},{id:"05",model:"rx",location:"Gaveta 3"},{id:"06",model:"rx",location:"Gaveta 3"},{id:"07",model:"forno",location:"Bancada 1"}],
+ orders:[
+ {id:41,board:"02",defect:"IHM perde comunicação",status:"Em análise",next:"Verificar a alimentação de 3,3 V e registrar o diagnóstico.",diagnosis:"Tensão baixa na linha de 3,3 V. Aguardando confirmação do componente.",photos:[],tests:[{name:"Alimentação de 3,3 V",expected:"3,3 V",measured:"0,3 V",result:"Reprovado",date:"Exemplo",photo:""}],parts:[],notes:[]},
+ {id:42,board:"03",defect:"Falha intermitente na comunicação",status:"Aguardando peça",next:"Aguardar chegada do C11 para fazer o reteste.",diagnosis:"Capacitor C11 com defeito confirmado.",photos:[],tests:[],parts:[{id:"p42",part:"cap22",ref:"C11",failure:"Com defeito",qty:1,offer:"ml",received:0}],notes:[]},
+ {id:43,board:"07",defect:"Conferir disparos",status:"Em teste",next:"Registrar o teste dos pulsos R, S e T.",diagnosis:"",photos:[],tests:[],parts:[{id:"p43",part:"cap22",ref:"C23",failure:"Substituição programada",qty:2,offer:"ml",received:0}],notes:[]}]};
+let data,local=true;
+try{const raw=localStorage.getItem(KEY);data=raw?JSON.parse(raw):null}catch{local=false}
+if(!data||!Array.isArray(data.orders))data=JSON.parse(JSON.stringify(seed));
+for(const job of data.orders)delete job.valor;
+for(const component of data.parts)for(const listing of component.offers)delete listing.price;
+for(const m of data.models){
+ if(!Array.isArray(m.defects))m.defects=[m.preset,...(m.id==="rx"?["Falha na fonte de 3,3 V","Falha na fonte de 5 V"]:[])].filter(Boolean);
+ if(!Array.isArray(m.testTemplates))m.testTemplates=m.id==="rx"?
+  [{name:"Alimentação de 3,3 V",expected:"3,3 V"},{name:"Alimentação de 5 V",expected:"5 V"},{name:"Comunicação RX/TX",expected:"Comunicação estável"}]:
+  (m.check?[{name:m.check,expected:""}]:[]);
+}
+const app=document.getElementById("app"), modal=document.getElementById("modal"), mc=document.getElementById("modal-content");
+const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const norm=x=>String(x??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const date=()=>new Date().toLocaleString("pt-BR");
+const board=x=>data.boards.find(b=>b.id===x);
+const model=x=>data.models.find(m=>m.id===x);
+const part=x=>data.parts.find(p=>p.id===x);
+const offer=(p,x)=>p.offers.find(a=>a.id===x);
+const order=x=>data.orders.find(o=>String(o.id)===String(x));
+const activeOrder=x=>data.orders.find(o=>o.board===x&&o.status!=="Finalizada");
+const stageHelp={"Em análise":"Fazer a análise inicial.","Em reparo":"Executar o reparo identificado.","Aguardando peça":"Aguardar a peça para retomar o reparo.","Aguardando outra ação":"Verificar a pendência da ordem.","Em teste":"Registrar a medição e o resultado do teste."};
+const lanes=[
+ {key:"analysis",title:"Análise",stages:["Recebida","Em análise"]},
+ {key:"repair",title:"Em reparo",stages:["Em reparo"]},
+ {key:"test",title:"Em teste",stages:["Em teste"]},
+ {key:"waiting",title:"Aguardando",stages:["Aguardando peça","Aguardando outra ação"]}
+];
+const laneOf=status=>lanes.find(l=>l.stages.includes(status))?.key||"analysis";
+const waiting=status=>lanes[3].stages.includes(status);
+function move(o,status,next=stageHelp[status]||""){
+ if(waiting(status)&&!waiting(o.status))o.previousStage=o.status;
+ if(!waiting(status))delete o.previousStage;
+ o.status=status;o.next=next;
+ log(o,`${o.status}${o.next?" · "+o.next:""}`);
+}
+function testChoices(m,v=""){return [["","Digitar teste livre"],...m.testTemplates.map((x,i)=>[String(i),x.name])]}
+function lines(text){return [...new Set(text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean))]}
+function templateFields(m){
+ return field("Defeitos padrão",area("defects",m.defects.join("\n"),"maxlength=2400"),"Um por linha. Exemplo: Falha na fonte de 3,3 V.")+
+ field("Testes padrão e resultado esperado",area("templates",m.testTemplates.map(t=>t.name+(t.expected?" | "+t.expected:"")).join("\n"),"maxlength=2400"),"Um por linha. Exemplo: Alimentação de 3,3 V | 3,3 V.");
+}
+function applyTemplates(m,d){
+ m.defects=lines(d.defects);
+ m.testTemplates=lines(d.templates).map(line=>{const [name,...expected]=line.split("|");return {name:name.trim(),expected:expected.join("|").trim()}}).filter(t=>t.name);
+}
+const orderNo=x=>"OS-"+String(x).padStart(4,"0");
+const label=x=>model(board(x).model).name;
+const remaining=x=>Math.max(0,x.qty-x.received);
+const cleanURL=x=>{try{const u=new URL(x);return ["http:","https:"].includes(u.protocol)?u.href:""}catch{return ""}};
+const src=x=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x)?x:"";
+const link=(u,t="Abrir anúncio")=>cleanURL(u)?`<a href="${esc(cleanURL(u))}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`:"";
+let view="fila", osId=null, tab="analise", query="", laneFilter="", exactBoard="", catId=null, selected=new Set(), toastTimer;
+function notice(message){
+ const el=document.getElementById("toast");el.textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.textContent="",4000);
+}
+function save(message="Salvo"){
+ try{localStorage.setItem(KEY,JSON.stringify(data));local=true;notice(message)}
+ catch{local=false;notice("Alteração nesta sessão. O navegador não conseguiu salvar no aparelho.")}
+}
+function btn(t,a,x="",style=""){return `<button class="btn ${style}" data-a="${a}" data-x="${esc(x)}">${esc(t)}</button>`}
+function badge(t){const klass=/Aguardando/.test(t)?"wait":t==="Reprovado"?"fail":"";return `<span class="tag ${klass}">${esc(t)}</span>`}
+function opts(a,v=""){return a.map(([val,text])=>`<option value="${esc(val)}"${String(val)===String(v)?" selected":""}>${esc(text)}</option>`).join("")}
+const pair=a=>a.map(v=>[v,v]);
+const inp=(n,v="",type="text",att="")=>`<input name="${n}" type="${type}" value="${esc(v)}" ${att}>`;
+const sel=(n,options,v,att="")=>`<select name="${n}" ${att}>${opts(options,v)}</select>`;
+const area=(n,v="",att="")=>`<textarea name="${n}" ${att}>${esc(v)}</textarea>`;
+const field=(t,el,h="")=>`<label class="field">${esc(t)}${el}${h?`<small>${esc(h)}</small>`:""}</label>`;
+const empty=t=>`<div class="empty">${esc(t)}</div>`;
+function hero(k,title,desc,actions=""){return `<section class="hero"><div><div class="kicker">${esc(k)}</div><h1>${esc(title)}</h1><p>${esc(desc)}</p></div><div class="bar">${actions}</div></section>`}
+function table(head,rows,min=540){return `<div class="scroll" tabindex="0" role="region" aria-label="Tabela com rolagem lateral"><table style="min-width:${min}px"><thead><tr>${head.map(s=>`<th scope="col">${esc(s)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(s=>`<td>${s}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+function go(v){view=v;query="";laneFilter="";exactBoard="";catId=null;render();window.scrollTo(0,0)}
+function openOrder(x){osId=x;view="ordem";tab="analise";render();window.scrollTo(0,0)}
+function form(title,fields,handler,after=null,submit="Salvar"){
+ if(modal.open)modal.close();
+ mc.innerHTML=`<div class="heading"><h2 id="modal-title">${esc(title)}</h2><button type="button" class="btn ghost" data-a="close" aria-label="Fechar">Fechar</button></div><form id="editor">${fields}<p class="err" role="alert"></p><button class="btn primary" type="submit">${esc(submit)}</button></form>`;
+ const el=mc.querySelector("form");
+ el.onsubmit=async e=>{e.preventDefault();const submit=el.querySelector('[type=submit]');submit.disabled=true;
+  try{const redraw=await handler(Object.fromEntries(new FormData(el)),el);if(redraw!==false){modal.close();render()}}
+  catch(e){el.querySelector(".err").textContent=e.message||"Não foi possível salvar."}
+  finally{submit.disabled=false}
+ };
+ modal.showModal();after?.(el);
+}
+function photoFile(file){
+ return new Promise((res,rej)=>{
+  if(!file||!file.size)return res("");
+  if(!["image/jpeg","image/png","image/webp","image/avif","image/heic","image/heif"].includes(file.type))return rej(Error("Selecione uma imagem. Se não abrir, tente JPG ou PNG."));
+  const obj=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{try{const ratio=Math.min(1,1024/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*ratio));c.height=Math.max(1,Math.round(im.height*ratio));const ctx=c.getContext("2d");ctx.fillStyle="white";ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.77))}catch{rej(Error("Não foi possível processar a foto."))}finally{URL.revokeObjectURL(obj)}};
+  im.onerror=()=>{URL.revokeObjectURL(obj);rej(Error("Esta foto não abriu. Tente exportar em JPG ou PNG."))};im.src=obj;
+ });
+}
+const upload=(n="file")=>`<input type="file" name="${n}" accept="image/*">`;
+function matchesOrder(o){
+ return (!exactBoard||o.board===exactBoard)&&norm([o.board,orderNo(o.id),label(o.board),o.defect,o.next].join(" ")).includes(norm(query));
+}
+function archivedJobs(){
+ const list=data.orders.filter(o=>o.status==="Finalizada"&&matchesOrder(o)).slice().reverse();
+ return `<div class="stack">${list.map(o=>`<button class="job panel" data-a="open" data-x="${o.id}"><span class="id">${esc(o.board)}</span><span><small class="mono">PLACA ${esc(o.board)} · ${orderNo(o.id)}</small><strong>${esc(label(o.board))}</strong></span>${badge(o.status)}<span class="note muted">${esc(o.defect)}</span></button>`).join("")||empty("Nenhuma ordem finalizada encontrada.")}</div>`;
+}
+function nextAction(o){
+ switch(o.status){
+ case "Recebida":return ["Começar análise","Em análise"];
+ case "Em análise":return ["Concluir análise","Em reparo"];
+ case "Em reparo":return ["Concluir reparo","Em teste"];
+ case "Em teste":return ["Finalizar OS","Finalizada"];
+ default:return ["Retomar ordem",["Recebida","Em análise","Em reparo","Em teste"].includes(o.previousStage)?o.previousStage:"Em reparo"];
+ }
+}
+function boardControls(list){
+ const groups=[{key:"",title:"Todas as abertas",n:list.length},...lanes.map(l=>({...l,n:list.filter(o=>laneOf(o.status)===l.key).length}))];
+ return groups.map(g=>`<button class="board-filter" data-a="lane" data-x="${g.key}" aria-pressed="${laneFilter===g.key}" aria-controls="jobs"><span>${esc(g.title)}</span><b>${g.n}</b></button>`).join("");
+}
+function kanban(list){
+ const visible=laneFilter?lanes.filter(l=>l.key===laneFilter):lanes;
+ if(!list.length&&!laneFilter)return '<div class="board-empty">'+empty("Nenhuma ordem aberta encontrada.")+'</div>';
+ return `<div class="kanban ${laneFilter?"single":""}">${visible.map(group=>{
+  const cards=list.filter(o=>laneOf(o.status)===group.key);
+  return `<section class="lane ${group.key==="waiting"?"waiting":""} ${cards.length?"":"is-empty"}" aria-labelledby="lane-${group.key}">
+   <div class="lane-header"><h2 id="lane-${group.key}">${esc(group.title)}</h2><span class="lane-count">${cards.length}</span></div>
+   <div class="lane-cards">${cards.map(o=>{
+    const [nextLabel,nextStatus]=nextAction(o);
+    return `<article class="kan-card">
+     <button class="kan-open" data-a="open" data-x="${o.id}" aria-label="Abrir placa ${esc(o.board)}, ${orderNo(o.id)}">
+      <span class="id">${esc(o.board)}</span><span class="kan-name"><small class="mono">${orderNo(o.id)}</small><strong>${esc(label(o.board))}</strong></span>
+     </button>
+     <div>${badge(o.status)}</div>
+     <p>${esc(o.next||o.defect)}</p>
+     <div class="card-actions">${btn(nextLabel,"advance",o.id,"primary")}${waiting(o.status)||nextStatus==="Finalizada"?"":btn("Aguardar peça","cardwait",o.id)}</div>
+    </article>`;
+   }).join("")||empty("Nenhuma ordem nesta etapa.")}</div></section>`;
+ }).join("")}</div>`;
+}
+function matchingOpen(){return data.orders.filter(o=>o.status!=="Finalizada"&&matchesOrder(o))}
+function queue(closed){
+ const filtered=closed?[]:matchingOpen();
+ return hero(closed?"ARQUIVO":"MANUTENÇÃO",closed?"Histórico":"Ordens de serviço",closed?"Encontre os reparos concluídos por etiqueta ou ordem.":"Acompanhe o andamento de cada placa.",closed?"":btn("+ Abrir ordem","neworder","","primary")+btn("Ver placas cadastradas","gotoboards"))+
+ `<div class="queue-tools"><input id="search" aria-label="Buscar ordens" placeholder="Buscar por etiqueta, OS ou defeito" value="${esc(query)}">${closed?btn("Voltar ao quadro","gotofila"):btn("Consultar concluídas","archive")}</div>
+ ${closed?"":`<div class="board-switch" id="board-filters" role="group" aria-label="Filtrar ordens por etapa">${boardControls(filtered)}</div>`}
+ <div id="jobs">${closed?archivedJobs():kanban(filtered)}</div>`;
+}
+function updateQueue(){
+ const result=document.getElementById("jobs"),controls=document.getElementById("board-filters");
+ if(controls){const list=matchingOpen();controls.innerHTML=boardControls(list);result.innerHTML=kanban(list)}
+ else if(result)result.innerHTML=archivedJobs();
+}
+function finishOrder(o){
+ form("Finalizar ordem",field("Serviço realizado e resultado",area("text","","required maxlength=1500"))+
+ field("Versão do firmware, se aplicável",inp("firmware","","text","maxlength=80"))+
+ (o.parts.some(remaining)?'<p class="hint">Ainda há peças pendentes. Ao concluir, elas saem da lista de compras desta OS.</p>':""),d=>{
+  if(!d.text.trim())throw Error("Registre o que foi feito.");
+  o.status="Finalizada";o.next="Serviço concluído";delete o.previousStage;
+  log(o,`${d.text.trim()}${d.firmware.trim()?" · Firmware "+d.firmware.trim():""}`);
+  view="fila";save("Ordem arquivada. Consulte em Histórico.");
+ },null,"Finalizar");
+}
+function waitOrder(o,fromCard=false){
+ form("Aguardar peça",field("O que está faltando",inp("next","","text","required maxlength=160")),d=>{
+  if(!d.next.trim())throw Error("Informe a peça ou a pendência.");
+  move(o,"Aguardando peça",d.next.trim());
+  if(!fromCard)tab="pecas";
+  save("Ordem movida para Aguardando");
+ },null,"Marcar como aguardando");
+}
+function orderScreen(){
+ const o=order(osId),b=board(o.board),m=model(b.model),closed=o.status==="Finalizada";
+ const group=[["analise","Análise"],["testes",`Testes (${o.tests.length})`],["pecas",`Peças (${o.parts.length})`],["registro","Histórico"]];
+ const steps=["Recebida","Em análise","Em teste","Em reparo","Aguardando peça","Finalizada"];
+ const testAction=o.status==="Em teste"?btn("+ Registrar teste","test","","primary"):btn("Começar testes","starttests","","primary");
+ const actions=closed?"":`<section class="panel action-panel"><h2>Ações da ordem</h2><div class="bar">
+ ${o.status==="Recebida"?btn("Começar análise","startanalysis","","primary"):testAction}
+ ${o.status==="Recebida"?testAction:""}
+ ${o.status!=="Em reparo"?btn("Em reparo","repair"):""}
+ ${o.status!=="Aguardando peça"?btn("Aguardar peça","waitpart"):""}
+ ${btn("Alterar etapa","stage")}${btn("Finalizar OS","finish")}
+ </div></section>`;
+ const head=btn("‹ Voltar à lista","back")+
+ `<div class="section">${hero(`${orderNo(o.id)}  /  PLACA ${o.board}`,m.name,`${m.rev}${b.location?" · "+b.location:""}`,badge(o.status))}</div>
+ <ul class="workflow" aria-label="Etapas da ordem">${(steps.includes(o.status)?steps:steps.slice(0,-1).concat(o.status,"Finalizada")).map(t=>`<li ${t===o.status?'aria-current="step"':""}>${esc(t)}</li>`).join("")}</ul>
+ ${actions}
+ <div class="tabs" role="tablist" aria-label="Seções da ordem">${group.map(([k,v])=>`<button role="tab" aria-selected="${tab===k}" data-a="tab" data-x="${k}">${v}</button>`).join("")}</div>`;
+ if(tab==="analise")return head+`<div class="grid">
+ <section class="panel"><div class="heading"><h2>Diagnóstico rápido</h2>${closed?"":btn("Editar","diagnose")}</div><p><small>Defeito relatado</small><br>${esc(o.defect)}</p><hr class="sep"><p>${esc(o.diagnosis||"Diagnóstico pendente.")}</p><p class="spaced"><strong>Próxima ação</strong><br>${esc(o.next||"A definir")}</p></section>
+ <section class="panel"><div class="heading"><h2>Fotos da placa</h2>${closed?"":btn("+ Foto","photo")}</div>${o.photos.length?`<div class="photos">${o.photos.map(p=>`<div><img src="${src(p.img)}" alt="${esc(p.caption)}"><small>${esc(p.caption)}</small></div>`).join("")}</div>`:empty("Adicione uma foto de como a placa chegou.")}</section></div>`;
+ if(tab==="testes")return head+`<div class="heading"><h2>Medições e retestes</h2>${closed||o.status==="Em teste"?"":btn("+ Registrar teste","test","","primary")}</div><div class="stack">${o.tests.slice().reverse().map(t=>`<article class="panel"><div class="heading"><h3>${esc(t.name)}</h3>${badge(t.result)}</div><p>Esperado <b>${esc(t.expected||"—")}</b> · Medido <b>${esc(t.measured||"—")}</b></p><small>${esc(t.date)}</small>${t.photo?`<div class="photos spaced"><img src="${src(t.photo)}" alt="Foto da medição"></div>`:""}</article>`).join("")||empty("Nenhuma medição registrada.")}</div>`;
+ if(tab==="pecas")return head+`<div class="heading"><h2>Peças desta ordem</h2>${closed?"":btn("+ Solicitar peça","request","","primary")}</div><div class="stack">${o.parts.map(x=>{
+ const p=part(x.part),a=offer(p,x.offer);
+ return `<article class="panel"><div class="heading"><div><span class="mono">${esc(x.ref)} / ${esc(p.code)}</span><h3>${esc(p.name)}</h3></div>${badge(remaining(x)?"Aguardando peça":"Recebida")}</div><p>${esc(x.failure)} · Solicitado ${x.qty} · Recebido ${x.received}</p>
+ <div class="offer"><strong>${esc(a.seller)}</strong> · ${esc(a.sku||"Sem código da oferta")} ${link(a.url)}</div>
+ ${closed?"":`<div class="toolbar">${btn("Trocar oferta","changeoffer",x.id)}${btn("+ Fornecedor","supplier",p.id)}${remaining(x)?btn("Registrar chegada","receive",x.id):""}</div>`}</article>`}).join("")||empty("Nenhuma peça solicitada para esta ordem.")}</div>`;
+ return head+`<div class="heading"><h2>Histórico da ordem</h2>${closed?"":btn("+ Anotação","note")}</div><div class="stack">${o.notes.slice().reverse().map(n=>`<div class="panel"><small>${esc(n.date)}</small><p>${esc(n.text)}</p></div>`).join("")||empty("As alterações e anotações aparecerão aqui.")}</div><h2 class="section">Outras ordens da placa ${esc(o.board)}</h2><div class="toolbar">${data.orders.filter(q=>q.board===o.board&&q.id!==o.id).map(q=>btn(orderNo(q.id),"open",q.id)).join("")||"<small>Sem outras ordens cadastradas.</small>"}</div>`;
+}
+function pending(){
+ return data.orders.filter(o=>o.status!=="Finalizada").flatMap(o=>o.parts.filter(x=>remaining(x)>0).map(x=>({o,x,p:part(x.part),a:offer(part(x.part),x.offer),qty:remaining(x)})));
+}
+function consolidate(rows){
+ const groups=new Map();
+ for(const r of rows){
+  const key=JSON.stringify([r.p.id,r.a.id]);let g=groups.get(key);
+  if(!g){g={p:r.p,a:r.a,qty:0,boards:new Set()};groups.set(key,g)}
+  g.qty+=r.qty;g.boards.add(r.o.board);
+ }
+ return [...groups.values()];
+}
+function chosen(){return pending().filter(r=>selected.has(String(r.o.id)))}
+function purchases(){
+ const rows=pending(), ids=[...new Set(rows.map(r=>String(r.o.id)))], filtered=chosen(), groups=consolidate(filtered);
+ return hero("SUPRIMENTOS","Compras","Selecione as ordens para montar uma compra conjunta.",btn("E-mail de compras","email"))+
+ (ids.length?`<div class="panel"><div class="heading"><h2>Ordens com peças pendentes</h2>${btn("Selecionar todas","selectall")}</div><div class="bar">${ids.map(n=>`<label class="check"><input type="checkbox" data-pick="${n}" ${selected.has(n)?"checked":""}> Placa ${esc(order(n).board)} <span class="mono">(${orderNo(n)})</span></label>`).join("")}</div></div>`:empty("Nenhuma peça pendente."))+
+ `<div class="section heading"><h2>Lista consolidada</h2><div class="bar">${groups.length?btn("Imprimir / Salvar PDF","pdf","","primary")+btn("Preparar e-mail","draft"):''}</div></div>`+
+ (groups.length?table(["Componente","Oferta escolhida","Qtde.","Placas"],groups.map(g=>[`<strong>${esc(g.p.name)}</strong><br><small>${esc(g.p.code)}</small>`,`${esc(g.a.seller)} · ${esc(g.a.sku||"—")}<br>${link(g.a.url)}`,g.qty,esc([...g.boards].join(", "))])):empty("Selecione pelo menos uma ordem com pedido pendente."))+
+ (filtered.length?`<div class="section"><div class="heading"><h2>Detalhe por placa</h2></div>${table(["Placa / OS","Referência e defeito","Fornecedor","Qtde."],filtered.map(({o,x,a,qty})=>[`${esc(o.board)} / ${orderNo(o.id)}`,`${esc(x.ref)} · ${esc(x.failure)}`,esc(a.seller),qty]))}</div>`:"");
+}
+function catalog(){
+ const m=model(catId);
+ if(m)return hero("BOM",m.name,m.rev,btn("‹ Modelos","catback")+btn("Defeitos e testes padrão","templates",m.id)+btn("Importar CSV","importbom",m.id)+btn("+ Item da BOM","bom",m.id,"primary"))+
+ `<p class="hint">Selecione um componente para cadastrar outras ofertas de compra.</p>`+
+ (m.bom.length?table(["Referência","Componente","Código","Ofertas"],m.bom.map(x=>{const p=part(x.part);return [esc(x.ref),esc(p.name),esc(p.code),btn(`${p.offers.length} oferta(s)`,"part",p.id)]}),465):empty("Adicione uma referência ao modelo."));
+ return hero("CADASTRO","Placas e modelos","Identifique as placas e mantenha uma BOM por revisão.",btn("+ Placa","newboard","","primary")+btn("+ Modelo","newmodel"))+
+ `<div class="heading"><h2>Placas cadastradas</h2></div>
+ <p class="hint">A placa entra na fila de manutenção quando você abre uma ordem.</p>
+ <div class="board-grid">${data.boards.map(b=>{
+ const opened=activeOrder(b.id);
+ return `<article class="panel board-card"><div class="board-title"><div class="id">${esc(b.id)}</div><div><h3>Placa ${esc(b.id)}</h3><small>${esc(label(b.id))} · ${esc(model(b.model).rev)}</small></div></div>
+ <div>${opened?badge(opened.status):'<small>Sem ordem aberta</small>'}${b.location?` <small>· ${esc(b.location)}</small>`:""}</div>
+ <div class="bar">${opened?btn("Acompanhar "+orderNo(opened.id),"open",opened.id,"primary"):btn("Cadastrar ordem","neworder",b.id,"primary")}${btn("Histórico","boardhistory",b.id)}</div></article>`;
+ }).join("")}</div>
+ <div class="section heading"><h2>Modelos e revisões</h2></div><div class="stack">${data.models.map(m=>`<div class="panel heading"><div><h3>${esc(m.name)}</h3><small>${esc(m.rev)} · ${m.bom.length} referência(s)</small></div>${btn("Ver BOM","model",m.id)}</div>`).join("")}</div>`;
+}
+function render(){
+ document.querySelectorAll("nav button").forEach(b=>{const active=b.dataset.v===(view==="ordem"?"fila":view);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+ app.innerHTML=(view==="ordem"?orderScreen():view==="compras"?purchases():view==="catalogo"?catalog():queue(view==="historico"))+`<p class="footer">${local?"Dados de exemplo e alterações ficam neste navegador.":"Dados temporários enquanto este arquivo estiver aberto."}</p>`;
+ const search=document.getElementById("search");
+ if(search)search.oninput=()=>{if(search.value!==exactBoard)exactBoard="";query=search.value;updateQueue()};
+
+}
+function log(o,text){o.notes.push({date:date(),text})}
+function addOffer(p,after){
+ form("Nova oferta de compra",`<p class="hint">${esc(p.name)} · ${esc(p.code)}</p>`+
+ field("Fornecedor ou vendedor",inp("seller","","text","required maxlength=80"))+
+ field("Código do fornecedor",inp("sku","","text","maxlength=80"))+
+ field("Link exato do anúncio",inp("url","","url","required"),"Cole o endereço completo, começando com https://."),d=>{
+  const url=cleanURL(d.url);
+  if(!url||!d.seller.trim())throw Error("Informe um fornecedor e um link http ou https.");
+  const a={id:id(),seller:d.seller.trim(),sku:d.sku.trim(),url};
+  if(p.offers.some(x=>norm(x.seller)===norm(a.seller)&&x.url===a.url))throw Error("Esta oferta já existe neste componente.");
+  p.offers.push(a);save("Oferta cadastrada no componente");if(after){after(a);return false}
+ });
+}
+function addBoard(){
+ form("Cadastrar placa",field("Etiqueta da placa",inp("id","","text","required maxlength=24"))+
+ field("Modelo e revisão",sel("model",data.models.map(m=>[m.id,`${m.name} · ${m.rev}`])))+
+ field("Localização",inp("location","","text","maxlength=80")),d=>{
+  if(!d.id.trim()||data.boards.some(b=>norm(b.id)===norm(d.id)))throw Error("Informe uma etiqueta única.");
+  data.boards.push({id:d.id.trim(),model:d.model,location:d.location.trim()});save("Placa cadastrada");view="catalogo";catId=null;
+ });
+}
+function requestPart(o,prev={}){
+ const b=model(board(o.board).model);
+ const refs=b.bom.map(x=>[x.ref,`${x.ref} · ${part(x.part).name}`]);
+ const match=b.bom.find(x=>x.ref===prev.ref)||b.bom[0];
+ const p=part(prev.part||match?.part);
+ if(!p)return form("Solicitar peça",`<p class="hint">Cadastre primeiro uma referência na BOM do modelo.</p>`,()=>{view="catalogo";catId=b.id},null,"Abrir BOM");
+ form("Solicitar peça para a OS",field("Referência na placa",sel("ref",refs,prev.ref))+
+ field("O que foi encontrado",inp("failure",prev.failure||"","text","required maxlength=160"))+
+ field("Quantidade",inp("qty",prev.qty||1,"number","required min=1 max=9999 step=1"))+
+ field("Oferta para esta ordem",sel("offer",p.offers.map(a=>[a.id,`${a.seller}${a.sku?" · "+a.sku:""}`]),prev.offer,"required"))+
+ `<p>${btn("+ Cadastrar outra oferta","offerfromrequest")}</p><hr class="sep">`,d=>{
+  const row=b.bom.find(x=>x.ref===d.ref);const cp=part(row.part);
+  if(!offer(cp,d.offer))throw Error("Selecione uma oferta deste componente.");
+  const q=Number(d.qty);if(!Number.isInteger(q)||q<1||!d.failure.trim())throw Error("Informe o defeito e a quantidade.");
+  o.parts.push({id:id(),part:cp.id,ref:d.ref,failure:d.failure.trim(),qty:q,offer:d.offer,received:0});selected.add(String(o.id));
+  log(o,`Peça solicitada: ${d.ref} · ${cp.name} · ${offer(cp,d.offer).seller} (${q}).`);save("Peça adicionada à ordem");tab="pecas";
+ },el=>{
+  function update(){const row=b.bom.find(x=>x.ref===el.elements.ref.value);const cp=part(row.part);el.elements.offer.innerHTML=opts(cp.offers.map(a=>[a.id,`${a.seller}${a.sku?" · "+a.sku:""}`]))}
+  el.elements.ref.onchange=update;
+  el.querySelector('[data-a=offerfromrequest]').onclick=e=>{e.preventDefault();e.stopPropagation();const draft=Object.fromEntries(new FormData(el));const cp=part(b.bom.find(x=>x.ref===draft.ref).part);
+   addOffer(cp,a=>requestPart(o,{...draft,part:cp.id,offer:a.id}));
+  }
+ },"Adicionar à lista de compras");
+}
+function csvRows(text){
+ const rows=[];let row=[],cell="",quoted=false;
+ for(let i=0;i<text.length;i++){
+  const ch=text[i];
+  if(ch==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++}else if(quoted||!cell)quoted=!quoted;else cell+=ch}
+  else if(!quoted&&(ch===";"||ch==="\n"||ch==="\r")){
+   row.push(cell.trim());cell="";
+   if(ch!==";"){if(row.some(Boolean))rows.push(row);row=[];if(ch==="\r"&&text[i+1]==="\n")i++}
+  }else cell+=ch;
+ }
+ if(quoted)throw Error("Há aspas sem fechamento no CSV.");
+ row.push(cell.trim());if(row.some(Boolean))rows.push(row);return rows;
+}
+function importBom(m){
+ form("Importar BOM de "+m.rev,
+  '<p class="hint">CSV UTF-8 separado por ponto e vírgula. Use o cabeçalho abaixo. Fornecedor e link são opcionais. Registre uma referência por linha.</p><p class="mono spaced" style="overflow-wrap:anywhere">referencia;descricao;codigo;fornecedor;link</p>'+
+  field("Arquivo CSV",'<input type="file" name="csv" accept=".csv,text/csv" required>'),async d=>{
+   if(!d.csv?.size)throw Error("Selecione um CSV.");
+   if(d.csv.size>750000)throw Error("O CSV precisa ter até 750 KB.");
+   const rows=csvRows((await d.csv.text()).replace(/^\uFEFF/,"")),head=(rows.shift()||[]).map(norm);
+   if(!rows.length||head.slice(0,3).join(";")!=="referencia;descricao;codigo"||
+      (head[3]&&head[3]!=="fornecedor")||(head[4]&&head[4]!=="link")||head.length>5)throw Error("Confira o cabeçalho e acrescente pelo menos uma linha.");
+   const catalog=JSON.parse(JSON.stringify(data.parts)), entries=[], used=new Set(m.bom.map(r=>r.ref));
+   for(const [i,r] of rows.entries()){
+    const [raw,name,code,seller="",url=""]=r,ref=raw?.toUpperCase();
+    if(!ref||!name||!code||r.length>5)throw Error("Preencha referência, descrição e código no item "+(i+1)+".");
+    if(used.has(ref))throw Error("Referência repetida para esta revisão: "+ref);
+    if(url&&(!seller||!cleanURL(url)))throw Error("Confira o fornecedor e o link de "+ref+".");
+    let p=catalog.find(p=>norm(p.code)===norm(code));
+    if(p&&norm(p.name)!==norm(name))throw Error("O código "+code+" já existe com outra descrição. Confira o item "+ref+".");
+    if(!p){p={id:id(),name,code,offers:[]};catalog.push(p)}
+    if(seller&&!p.offers.some(a=>norm(a.seller)===norm(seller)&&a.url===url)){
+     p.offers.push({id:id(),seller,sku:code,url});
+    }
+    entries.push({ref,part:p.id});used.add(ref);
+   }
+   data.parts=catalog;m.bom.push(...entries);save(entries.length+" referência(s) importada(s)");
+  },null,"Importar");
+}
+function partDetails(p){
+ form(p.name,`<p class="hint">Código do componente ${esc(p.code)}</p><div class="stack">${p.offers.map(a=>`<div class="offer"><strong>${esc(a.seller)}</strong><p>${esc(a.sku||"Sem código da oferta")}</p>${link(a.url)||'<small>Oferta de exemplo sem link.</small>'}</div>`).join("")||empty("Nenhuma oferta cadastrada.")}</div><hr class="sep">`,()=>{addOffer(p,()=>{modal.close();partDetails(p)});return false},null,"+ Adicionar fornecedor");
+}
+function printList(draft=false){
+ const rows=chosen(),groups=consolidate(rows);
+ if(!rows.length){notice("Selecione pelo menos uma ordem.");return}
+ if(draft){
+  const body="Olá,\n\nSegue a solicitação para as placas "+[...new Set(rows.map(r=>r.o.board))].join(", ")+".\n\n"+groups.map(g=>`• ${g.qty} un. de ${g.p.name} (${g.p.code}) · ${g.a.seller}${g.a.url?"\n  "+g.a.url:""}`).join("\n")+"\n\nAnexar o PDF com o detalhamento por ordem.";
+  return form("Preparar e-mail de compras",field("Destinatário",inp("email",data.email,"email","required"))+
+  field("Assunto",inp("subject","Solicitação de compra · Manutenção de placas","text","required"))+
+  field("Mensagem",area("body",body))+`<p class="hint">Anexe o PDF no aplicativo de e-mail antes de enviar.</p>`,d=>{
+   data.email=d.email.trim();save("Destinatário salvo");const a=document.createElement("a");a.href=`mailto:${encodeURIComponent(data.email)}?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(d.body)}`;a.click();
+  },null,"Abrir aplicativo de e-mail");
+ }
+ const p=document.getElementById("print");
+ p.innerHTML=`<h1>Solicitação de compra</h1><p>${esc(date())} · ${groups.length} item(ns) por oferta · ${new Set(rows.map(r=>r.o.board)).size} placa(s)</p>
+ <h2>Lista consolidada</h2>${table(["Qtde.","Componente e código","Fornecedor e link"],groups.map(g=>[g.qty,`${esc(g.p.name)} · ${esc(g.p.code)}`,`${esc(g.a.seller)} · ${esc(g.a.sku||"—")}<br>${link(g.a.url,g.a.url)}`]),0)}
+ <h2>Detalhamento por placa e ordem</h2>${table(["Placa e OS","Defeito e referência","Qtd.","Componente / fornecedor"],rows.map(r=>[`${esc(r.o.board)} · ${orderNo(r.o.id)}`,`${esc(r.o.defect)}<br>${esc(r.x.ref)} · ${esc(r.x.failure)}`,r.qty,`${esc(r.p.code)} · ${esc(r.a.seller)}`]),0)}`;
+ window.print();
+}
+document.addEventListener("change",e=>{
+ if(!e.target.dataset.pick)return;
+ const key=e.target.dataset.pick;
+ if(e.target.checked)selected.add(key);else selected.delete(key);
+ const focused=key;render();document.querySelectorAll("[data-pick]").forEach(x=>{if(x.dataset.pick===focused)x.focus()});
+});
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-a],[data-v]");if(!t)return;
+ if(t.dataset.v){go(t.dataset.v);return}
+ const {a,x}=t.dataset,o=order(osId);
+ const findReq=()=>o.parts.find(i=>i.id===x);
+ switch(a){
+ case "close":modal.close();break;
+ case "back":view=o.status==="Finalizada"?"historico":"fila";render();window.scrollTo(0,0);break;
+ case "gotofila":go("fila");break;
+ case "archive":go("historico");break;
+ case "lane":
+  laneFilter=x;updateQueue();
+  [...document.querySelectorAll(".board-filter")].find(b=>b.dataset.x===x)?.focus({preventScroll:true});
+  break;
+ case "advance":{
+  const job=order(x),[,next]=nextAction(job);
+  if(next==="Finalizada"){finishOrder(job);break}
+  move(job,next);save(`Ordem movida para ${next.toLowerCase()}`);updateQueue();
+  break;
+ }
+ case "cardwait":waitOrder(order(x),true);break;
+ case "open":openOrder(x);break;
+ case "tab":tab=x;render();break;
+ case "newboard":addBoard();break;
+ case "gotoboards":go("catalogo");break;
+ case "newmodel":form("Cadastrar modelo",field("Nome do modelo",inp("name","","text","required maxlength=70"))+field("Revisão",inp("rev","","text","required maxlength=32"))+
+ templateFields({defects:[],testTemplates:[]}),d=>{
+  if(!d.name.trim()||!d.rev.trim())throw Error("Informe nome e revisão.");
+  if(data.models.some(m=>norm(m.name)===norm(d.name)&&norm(m.rev)===norm(d.rev)))throw Error("Este modelo e revisão já estão cadastrados.");
+  const m={id:id(),name:d.name.trim(),rev:d.rev.trim(),bom:[]};applyTemplates(m,d);
+  catId=m.id;data.models.push(m);save("Modelo cadastrado");
+ });break;
+ case "templates":{
+  const m=model(x);
+  form("Defeitos e testes padrão",`<p class="hint">${esc(m.name)} · ${esc(m.rev)}</p>`+templateFields(m),d=>{applyTemplates(m,d);save("Opções padrão atualizadas")});break;
+ }
+ case "model":catId=x;render();break;
+ case "catback":catId=null;render();break;
+ case "part":partDetails(part(x));break;
+ case "importbom":importBom(model(x));break;
+ case "bom":{
+  const m=model(x);
+  form("Adicionar item à BOM",field("Referência",inp("ref","","text","required maxlength=25"))+
+  field("Componente do catálogo",sel("part",[["","Novo componente"],...data.parts.map(p=>[p.id,`${p.code} · ${p.name}`])],""))+
+  `<div id="newpart">${field("Descrição e especificação",inp("name","","text","maxlength=140"))}${field("Código do componente",inp("code","","text","maxlength=60"))}</div>`,d=>{
+   const ref=d.ref.trim().toUpperCase();
+   if(!ref||m.bom.some(item=>item.ref===ref))throw Error("Use uma referência única na revisão.");
+   let p=part(d.part);
+   if(!p){
+    if(!d.name.trim()||!d.code.trim())throw Error("Preencha a descrição e o código.");
+    if(data.parts.some(item=>norm(item.code)===norm(d.code)))throw Error("Esse código já existe. Selecione o componente do catálogo.");
+    p={id:id(),name:d.name.trim(),code:d.code.trim(),offers:[]};data.parts.push(p);
+   }
+   m.bom.push({ref,part:p.id});save("Referência adicionada à BOM");
+  },el=>{el.elements.part.onchange=()=>el.querySelector("#newpart").hidden=!!el.elements.part.value});
+  break;
+ }
+ case "boardhistory":go("historico");query=x;exactBoard=x;render();break;
+ case "neworder":{
+  const existing=x&&activeOrder(x);
+  if(existing){openOrder(existing.id);break}
+  const free=data.boards.filter(b=>!activeOrder(b.id));
+  if(!free.length){notice("As placas cadastradas já têm uma ordem aberta. Cadastre outra placa para abrir uma nova OS.");go("catalogo");break}
+  const start=x||free[0].id,m=model(board(start).model);
+  form("Cadastrar ordem de serviço",field("Placa",sel("board",free.map(b=>[b.id,`Placa ${b.id} · ${label(b.id)}`]),start))+
+  field("Defeito padrão",sel("standard",[["","Selecionar ou escrever abaixo"],...pair(m.defects)],""))+
+  field("Defeito relatado ou serviço a fazer",area("defect","","required maxlength=500"))+
+  `<label class="check spaced"><input type="checkbox" name="reuse"> Salvar como defeito padrão deste modelo e revisão</label>`+
+  field("Foto de como chegou",upload()),async d=>{
+   if(!d.defect.trim())throw Error("Informe o serviço solicitado.");
+   if(activeOrder(d.board))throw Error("Esta placa já tem uma ordem aberta.");
+   const img=await photoFile(d.file),no=Math.max(0,...data.orders.map(q=>q.id))+1;
+   const job={id:no,board:d.board,defect:d.defect.trim(),status:"Recebida",next:"Fazer a análise inicial.",diagnosis:"",photos:img?[{img,caption:"Foto de entrada"}]:[],tests:[],parts:[],notes:[]};
+   if(d.reuse){const defaults=model(board(d.board).model).defects;if(!defaults.some(item=>norm(item)===norm(job.defect)))defaults.push(job.defect)}
+   log(job,"Ordem aberta.");data.orders.push(job);save("Ordem aberta");openOrder(no);
+  },el=>{
+   el.elements.board.onchange=()=>{const next=model(board(el.elements.board.value).model);el.elements.standard.innerHTML=opts([["","Selecionar ou escrever abaixo"],...pair(next.defects)])};
+   el.elements.standard.onchange=()=>{if(el.elements.standard.value)el.elements.defect.value=el.elements.standard.value};
+  },"Cadastrar ordem");break;
+ }
+ case "diagnose":form("Registrar diagnóstico",field("Diagnóstico",area("diagnosis",o.diagnosis,"maxlength=2000"))+
+ field("Próxima ação",inp("next",o.next,"text","maxlength=160")),d=>{
+  o.diagnosis=d.diagnosis.trim();o.next=d.next.trim();
+  if(o.status==="Recebida")move(o,"Em análise",o.next||stageHelp["Em análise"]);
+  log(o,"Diagnóstico atualizado.");save("Diagnóstico salvo");
+ });break;
+ case "startanalysis":move(o,"Em análise");tab="analise";save("Análise iniciada");render();break;
+ case "starttests":move(o,"Em teste");tab="testes";save("Testes iniciados");render();break;
+ case "repair":move(o,"Em reparo");save("Ordem em reparo");render();break;
+ case "waitpart":waitOrder(o);break;
+ case "stage":form("Alterar etapa",field("Etapa",sel("status",pair(statuses.slice(0,-1)),o.status))+
+ field("Próxima ação ou motivo da espera",inp("next",o.next,"text","required maxlength=160")),d=>{
+  if(!d.next.trim())throw Error("Registre a próxima ação.");
+  move(o,d.status,d.next.trim());save("Etapa atualizada");
+ });break;
+ case "photo":form("Adicionar foto da placa",field("Legenda",inp("caption","Foto da bancada","text","required maxlength=100"))+field("Imagem",upload()),async d=>{
+  const img=await photoFile(d.file);if(!img)throw Error("Escolha uma foto.");
+  o.photos.push({img,caption:d.caption});log(o,"Foto adicionada à ordem.");save();tab="analise";
+ });break;
+ case "test":{
+  const m=model(board(o.board).model);
+  form("Registrar teste",field("Teste padrão",sel("template",testChoices(m),""))+
+  field("Nome ou ponto de teste",inp("name","","text","required maxlength=120"))+
+  `<div class="grid">${field("Valor esperado",inp("expected","","text","maxlength=80"))}${field("Valor medido",inp("measured","","text","maxlength=80"))}</div>`+
+  field("Resultado",sel("result",pair(["Aprovado","Reprovado","Inconclusivo"]),"Inconclusivo"))+
+  field("Foto da medição",upload()),async d=>{
+   if(!d.name.trim())throw Error("Informe o nome do teste.");
+   const photo=await photoFile(d.file);
+   o.tests.push({name:d.name.trim(),expected:d.expected.trim(),measured:d.measured.trim(),result:d.result,date:date(),photo});
+   log(o,`Teste ${d.result.toLowerCase()} · ${d.name}.`);
+   if(o.status!=="Em teste")move(o,"Em teste");
+   tab="testes";save("Teste registrado");
+  },el=>{el.elements.template.onchange=()=>{
+   if(!el.elements.template.value)return;
+   const t=m.testTemplates[Number(el.elements.template.value)];
+   if(t){el.elements.name.value=t.name;el.elements.expected.value=t.expected}
+  }}, "Salvar resultado");
+  break;
+ }
+ case "request":requestPart(o);break;
+ case "supplier":addOffer(part(x));break;
+ case "changeoffer":{
+  const r=findReq(),p=part(r.part);
+  form("Escolher oferta para esta ordem",`<p class="hint">${esc(r.ref)} · ${esc(p.name)}</p>`+
+   field("Fornecedor e código",sel("offer",p.offers.map(a=>[a.id,`${a.seller} · ${a.sku||"Sem código"}`]),r.offer)),d=>{
+   r.offer=d.offer;log(o,`Oferta de ${r.ref} alterada para ${offer(p,r.offer).seller}.`);save("Oferta atualizada nesta ordem");
+  });break;
+ }
+ case "receive":{
+  const r=findReq();
+  form("Registrar chegada",field("Quantidade recebida agora",inp("qty",remaining(r),"number",`required min=1 step=1 max=${remaining(r)}`)),d=>{
+   const qty=Number(d.qty);if(!Number.isInteger(qty)||qty<1||qty>remaining(r))throw Error("Informe a quantidade que chegou.");
+   r.received+=qty;
+   if(o.status==="Aguardando peça"&&!o.parts.some(remaining))o.next="Peças recebidas. Use Em reparo para retomar a ordem.";
+   log(o,`Recebimento de ${qty} un. de ${r.ref}.`);save();
+  });break;
+ }
+ case "note":form("Anotação de bancada",field("Registro",area("text","","required maxlength=1000")),d=>{if(!d.text.trim())throw Error("Escreva a anotação.");log(o,d.text.trim());save()});break;
+ case "finish":finishOrder(o);break;
+ case "selectall":selected=new Set(pending().map(r=>String(r.o.id)));render();break;
+ case "email":form("Destinatário de compras",field("E-mail",inp("email",data.email,"email","required")),d=>{data.email=d.email.trim();save()});break;
+ case "pdf":printList();break;
+ case "draft":printList(true);break;
+ }
+});
+for(const r of pending())selected.add(String(r.o.id));
+render();
+</script>
+</body>
+</html>
