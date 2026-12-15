@@ -166,13 +166,41 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .print-only,.print-only table,.print-only td,.print-only th{background:white!important;color:#111!important}
 }
 
+
+@media screen{
+ .layout{grid-template-columns:190px minmax(0,1fr);max-width:1320px}
+ header .inner{max-width:1272px}
+ nav button span{display:inline-block;width:18px;margin-right:4px;text-align:center}
+ .dashboard-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ .dashboard-metrics button{text-align:left;min-height:100px;color:var(--ink);cursor:pointer}
+ .dashboard-metrics button:hover{border-color:var(--focus)}
+ .progress{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+ .progress span{display:block;height:100%;background:var(--dark);border-radius:8px}
+ .tag.ok{background:var(--success-bg);color:var(--success-ink)}
+ .tag.priority-0{background:var(--fail-bg);color:var(--red)}
+ .tag.priority-1{background:var(--warm);color:var(--wait-ink)}
+ .tag.priority-2{background:var(--mint);color:var(--green)}
+ .tag.priority-3{background:var(--subtle);color:var(--muted);border:1px solid var(--line)}
+ .extra-fields{margin:10px 0 15px;border:1px solid var(--line);border-radius:9px;padding:10px}
+ .extra-fields summary{cursor:pointer;font-weight:650;color:var(--green)}
+ .extra-fields[open] summary{margin-bottom:10px}
+ .order-meta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:12px 0}
+ .order-meta>div{display:grid;gap:3px}.order-meta .btn{margin-left:auto}
+ .queue-tools select{width:auto;max-width:100%;min-width:140px}
+}
+.qr-label{display:grid;justify-items:center;gap:4px;padding:10px;text-align:center;color:#111;background:#fff;border-radius:8px;max-width:250px;margin:10px auto}
+.asset-qr{width:170px;height:170px;display:block}
+.qr-label small{color:#333}
+@media screen and (max-width:900px){.dashboard-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:680px){nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;position:relative;top:auto}nav button{font-size:11px;min-height:43px;padding:4px 1px;line-height:1.2}nav button span{display:block;margin:auto}.dashboard-metrics button{min-height:80px}.queue-tools select{flex:1}.order-meta .btn{margin-left:0}.order-meta>div{flex:1 1 100px}}
+@media print{.qr-label{margin:0;max-width:55mm;border:1px solid #aaa;border-radius:0}.asset-qr{width:35mm;height:35mm}}
 </style>
 </head>
 <body>
 <header><div class="inner"><div class="brand"><span class="mark" aria-hidden="true">B</span>Bancada</div><div class="header-controls"><span class="demo">Demonstração</span><div class="theme-switch" role="group" aria-label="Tema visual"><button type="button" data-theme-choice="light" aria-pressed="true" title="Tema claro"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Claro</button><button type="button" data-theme-choice="dark" aria-pressed="false" title="Tema escuro"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/></svg>Escuro</button></div></div></div></header>
 <div class="layout">
 <nav aria-label="Menu principal">
-<button data-v="fila">Ordens</button><button data-v="compras">Compras</button><button data-v="catalogo">Placas</button><button data-v="historico">Histórico</button>
+<button data-v="dashboard"><span aria-hidden="true">▦</span> Visão geral</button><button data-v="fila"><span aria-hidden="true">▤</span> Ordens</button><button data-v="catalogo"><span aria-hidden="true">▣</span> Placas</button><button data-v="modelos"><span aria-hidden="true">▧</span> Modelos e peças</button><button data-v="compras"><span aria-hidden="true">▰</span> Compras</button><button data-v="historico"><span aria-hidden="true">◷</span> Histórico</button><button data-v="relatorios"><span aria-hidden="true">▥</span> Relatórios</button><button data-v="config"><span aria-hidden="true">⚙</span> Configurações</button>
 </nav>
 <main id="app"></main>
 </div>
@@ -247,7 +275,20 @@ const remaining=x=>Math.max(0,x.qty-x.received);
 const cleanURL=x=>{try{const u=new URL(x);return ["http:","https:"].includes(u.protocol)?u.href:""}catch{return ""}};
 const src=x=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x)?x:"";
 const link=(u,t="Abrir anúncio")=>cleanURL(u)?`<a href="${esc(cleanURL(u))}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`:"";
-let view="fila", osId=null, tab="analise", query="", laneFilter="", exactBoard="", catId=null, selected=new Set(), toastTimer;
+let view="dashboard", osId=null, tab="analise", query="", laneFilter="", exactBoard="", catId=null, selected=new Set(), toastTimer, boardQuery="", boardFilter="", priorityFilter="";
+const conditions=["Não avaliada","Aguardando avaliação","Funcionando / disponível","Com defeito"];
+const priorities=["Urgente","Alta","Normal","Baixa"];
+const isoNow=()=>new Date().toISOString();
+const priorityOf=o=>priorities.includes(o.priority)?o.priority:"Normal";
+const conditionOf=b=>conditions.includes(b.condition)?b.condition:"Não avaliada";
+const sortPriority=(a,b)=>priorities.indexOf(priorityOf(a))-priorities.indexOf(priorityOf(b))||Number(a.id)-Number(b.id);
+function formatDate(v){if(!v)return "Não registrada";const d=new Date(v.length===10?v+"T12:00:00":v);return Number.isNaN(d.getTime())?"Não registrada":d.toLocaleDateString("pt-BR")}
+function todayLocal(){const n=new Date();return [n.getFullYear(),String(n.getMonth()+1).padStart(2,"0"),String(n.getDate()).padStart(2,"0")].join("-")}
+function overdue(o){return o.status!=="Finalizada"&&!!o.due&&o.due<todayLocal()}
+function priorityBadge(o){return '<span class="tag priority-'+priorities.indexOf(priorityOf(o))+'">'+esc(priorityOf(o))+'</span>'}
+function conditionBadge(b){const c=conditionOf(b);return '<span class="tag '+(c==="Funcionando / disponível"?"ok":c==="Com defeito"?"fail":"wait")+'">'+esc(c)+'</span>'}
+function dateFields(o){return '<div class="grid">'+field("Data de entrada",inp("openedAt",o.openedAt||"","date"))+field("Previsão de conclusão",inp("due",o.due||"","date"))+'</div>'}
+
 function notice(message){
  const el=document.getElementById("toast");el.textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.textContent="",4000);
 }
@@ -256,7 +297,7 @@ function save(message="Salvo"){
  catch{local=false;notice("Alteração nesta sessão. O navegador não conseguiu salvar no aparelho.")}
 }
 function btn(t,a,x="",style=""){return `<button class="btn ${style}" data-a="${a}" data-x="${esc(x)}">${esc(t)}</button>`}
-function badge(t){const klass=/Aguardando/.test(t)?"wait":t==="Reprovado"?"fail":"";return `<span class="tag ${klass}">${esc(t)}</span>`}
+function badge(t){const klass=/Aguardando/.test(t)?"wait":t==="Reprovado"?"fail":/^(Aprovado|Finalizada|Recebida)$/.test(t)?"ok":"";return `<span class="tag ${klass}">${esc(t)}</span>`}
 function opts(a,v=""){return a.map(([val,text])=>`<option value="${esc(val)}"${String(val)===String(v)?" selected":""}>${esc(text)}</option>`).join("")}
 const pair=a=>a.map(v=>[v,v]);
 const inp=(n,v="",type="text",att="")=>`<input name="${n}" type="${type}" value="${esc(v)}" ${att}>`;
@@ -266,7 +307,7 @@ const field=(t,el,h="")=>`<label class="field">${esc(t)}${el}${h?`<small>${esc(h
 const empty=t=>`<div class="empty">${esc(t)}</div>`;
 function hero(k,title,desc,actions=""){return `<section class="hero"><div><div class="kicker">${esc(k)}</div><h1>${esc(title)}</h1><p>${esc(desc)}</p></div><div class="bar">${actions}</div></section>`}
 function table(head,rows,min=540){return `<div class="scroll" tabindex="0" role="region" aria-label="Tabela com rolagem lateral"><table style="min-width:${min}px"><thead><tr>${head.map(s=>`<th scope="col">${esc(s)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(s=>`<td>${s}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
-function go(v){view=v;query="";laneFilter="";exactBoard="";catId=null;render();window.scrollTo(0,0)}
+function go(v){view=v;query="";laneFilter="";exactBoard="";catId=null;boardQuery="";boardFilter="";priorityFilter="";render();window.scrollTo(0,0)}
 function openOrder(x){osId=x;view="ordem";tab="analise";render();window.scrollTo(0,0)}
 function form(title,fields,handler,after=null,submit="Salvar"){
  if(modal.open)modal.close();
@@ -290,11 +331,11 @@ function photoFile(file){
 }
 const upload=(n="file")=>`<input type="file" name="${n}" accept="image/*">`;
 function matchesOrder(o){
- return (!exactBoard||o.board===exactBoard)&&norm([o.board,orderNo(o.id),label(o.board),o.defect,o.next].join(" ")).includes(norm(query));
+ return (!exactBoard||o.board===exactBoard)&&(!priorityFilter||priorityOf(o)===priorityFilter)&&norm([o.board,orderNo(o.id),label(o.board),o.defect,o.next,board(o.board).machine].join(" ")).includes(norm(query));
 }
 function archivedJobs(){
  const list=data.orders.filter(o=>o.status==="Finalizada"&&matchesOrder(o)).slice().reverse();
- return `<div class="stack">${list.map(o=>`<button class="job panel" data-a="open" data-x="${o.id}"><span class="id">${esc(o.board)}</span><span><small class="mono">PLACA ${esc(o.board)} · ${orderNo(o.id)}</small><strong>${esc(label(o.board))}</strong></span>${badge(o.status)}<span class="note muted">${esc(o.defect)}</span></button>`).join("")||empty("Nenhuma ordem finalizada encontrada.")}</div>`;
+ return `<div class="stack">${list.map(o=>`<button class="job panel" data-a="open" data-x="${o.id}"><span class="id">${esc(o.board)}</span><span><small class="mono">PLACA ${esc(o.board)} · ${orderNo(o.id)}</small><strong>${esc(label(o.board))}</strong></span><span>${badge(o.status)} ${priorityBadge(o)}</span><span class="note muted">${esc(o.defect)}${o.closedAt?" · Conclusão: "+esc(formatDate(o.closedAt)):""}</span></button>`).join("")||empty("Nenhuma ordem finalizada encontrada.")}</div>`;
 }
 function nextAction(o){
  switch(o.status){
@@ -313,7 +354,7 @@ function kanban(list){
  const visible=laneFilter?lanes.filter(l=>l.key===laneFilter):lanes;
  if(!list.length&&!laneFilter)return '<div class="board-empty">'+empty("Nenhuma ordem aberta encontrada.")+'</div>';
  return `<div class="kanban ${laneFilter?"single":""}">${visible.map(group=>{
-  const cards=list.filter(o=>laneOf(o.status)===group.key);
+  const cards=list.filter(o=>laneOf(o.status)===group.key).sort(sortPriority);
   return `<section class="lane ${group.key==="waiting"?"waiting":""} ${cards.length?"":"is-empty"}" aria-labelledby="lane-${group.key}">
    <div class="lane-header"><h2 id="lane-${group.key}">${esc(group.title)}</h2><span class="lane-count">${cards.length}</span></div>
    <div class="lane-cards">${cards.map(o=>{
@@ -322,8 +363,8 @@ function kanban(list){
      <button class="kan-open" data-a="open" data-x="${o.id}" aria-label="Abrir placa ${esc(o.board)}, ${orderNo(o.id)}">
       <span class="id">${esc(o.board)}</span><span class="kan-name"><small class="mono">${orderNo(o.id)}</small><strong>${esc(label(o.board))}</strong></span>
      </button>
-     <div>${badge(o.status)}</div>
-     <p>${esc(o.next||o.defect)}</p>
+     <div class="bar">${badge(o.status)}${priorityBadge(o)}${overdue(o)?badge("Prazo vencido").replace('class="tag ','class="tag fail '):""}</div>
+     <p>${esc(o.next||o.defect)}</p>${o.due?`<small>Prazo: ${esc(formatDate(o.due))}</small>`:""}
      <div class="card-actions">${btn(nextLabel,"advance",o.id,"primary")}${waiting(o.status)||nextStatus==="Finalizada"?"":btn("Aguardar peça","cardwait",o.id)}</div>
     </article>`;
    }).join("")||empty("Nenhuma ordem nesta etapa.")}</div></section>`;
@@ -333,7 +374,7 @@ function matchingOpen(){return data.orders.filter(o=>o.status!=="Finalizada"&&ma
 function queue(closed){
  const filtered=closed?[]:matchingOpen();
  return hero(closed?"ARQUIVO":"MANUTENÇÃO",closed?"Histórico":"Ordens de serviço",closed?"Encontre os reparos concluídos por etiqueta ou ordem.":"Acompanhe o andamento de cada placa.",closed?"":btn("+ Abrir ordem","neworder","","primary")+btn("Ver placas cadastradas","gotoboards"))+
- `<div class="queue-tools"><input id="search" aria-label="Buscar ordens" placeholder="Buscar por etiqueta, OS ou defeito" value="${esc(query)}">${closed?btn("Voltar ao quadro","gotofila"):btn("Consultar concluídas","archive")}</div>
+ `<div class="queue-tools"><input id="search" aria-label="Buscar ordens" placeholder="Buscar por etiqueta, OS ou defeito" value="${esc(query)}"><select id="priority-filter" aria-label="Prioridade">${opts([["","Todas as prioridades"],...pair(priorities)],priorityFilter)}</select>${closed?btn("Voltar ao quadro","gotofila"):btn("Consultar concluídas","archive")}</div>
  ${closed?"":`<div class="board-switch" id="board-filters" role="group" aria-label="Filtrar ordens por etapa">${boardControls(filtered)}</div>`}
  <div id="jobs">${closed?archivedJobs():kanban(filtered)}</div>`;
 }
@@ -344,10 +385,10 @@ function updateQueue(){
 }
 function finishOrder(o){
  form("Finalizar ordem",field("Serviço realizado e resultado",area("text","","required maxlength=1500"))+
- field("Versão do firmware, se aplicável",inp("firmware","","text","maxlength=80"))+
+ field("Versão do firmware, se aplicável",inp("firmware","","text","maxlength=80"))+field("Condição após o reparo",sel("condition",pair(conditions),"Funcionando / disponível"))+
  (o.parts.some(remaining)?'<p class="hint">Ainda há peças pendentes. Ao concluir, elas saem da lista de compras desta OS.</p>':""),d=>{
   if(!d.text.trim())throw Error("Registre o que foi feito.");
-  o.status="Finalizada";o.next="Serviço concluído";delete o.previousStage;
+  o.status="Finalizada";o.next="Serviço concluído";o.closedAt=todayLocal();o.firmware=d.firmware.trim();o.resolution=d.text.trim();board(o.board).condition=d.condition;delete o.previousStage;
   log(o,`${d.text.trim()}${d.firmware.trim()?" · Firmware "+d.firmware.trim():""}`);
   view="fila";save("Ordem arquivada. Consulte em Histórico.");
  },null,"Finalizar");
@@ -375,6 +416,7 @@ function orderScreen(){
  const head=btn("‹ Voltar à lista","back")+
  `<div class="section">${hero(`${orderNo(o.id)}  /  PLACA ${o.board}`,m.name,`${m.rev}${b.location?" · "+b.location:""}`,badge(o.status))}</div>
  <ul class="workflow" aria-label="Etapas da ordem">${(steps.includes(o.status)?steps:steps.slice(0,-1).concat(o.status,"Finalizada")).map(t=>`<li ${t===o.status?'aria-current="step"':""}>${esc(t)}</li>`).join("")}</ul>
+ <section class="panel order-meta"><div><small>Prioridade</small><div>${priorityBadge(o)}</div></div><div><small>Entrada</small><strong>${esc(formatDate(o.openedAt))}</strong></div><div><small>Previsão</small><strong>${esc(formatDate(o.due))}${overdue(o)?" · Vencida":""}</strong></div>${closed?`<div><small>Conclusão</small><strong>${esc(formatDate(o.closedAt))}</strong></div>`:btn("Editar prioridade e prazo","ordermeta",o.id)}</section>
  ${actions}
  <div class="tabs" role="tablist" aria-label="Seções da ordem">${group.map(([k,v])=>`<button role="tab" aria-selected="${tab===k}" data-a="tab" data-x="${k}">${v}</button>`).join("")}</div>`;
  if(tab==="analise")return head+`<div class="grid">
@@ -403,34 +445,67 @@ function consolidate(rows){
 function chosen(){return pending().filter(r=>selected.has(String(r.o.id)))}
 function purchases(){
  const rows=pending(), ids=[...new Set(rows.map(r=>String(r.o.id)))], filtered=chosen(), groups=consolidate(filtered);
- return hero("SUPRIMENTOS","Compras","Selecione as ordens para montar uma compra conjunta.",btn("E-mail de compras","email"))+
+ return hero("SUPRIMENTOS","Compras","Selecione as ordens para montar uma compra conjunta.")+
  (ids.length?`<div class="panel"><div class="heading"><h2>Ordens com peças pendentes</h2>${btn("Selecionar todas","selectall")}</div><div class="bar">${ids.map(n=>`<label class="check"><input type="checkbox" data-pick="${n}" ${selected.has(n)?"checked":""}> Placa ${esc(order(n).board)} <span class="mono">(${orderNo(n)})</span></label>`).join("")}</div></div>`:empty("Nenhuma peça pendente."))+
- `<div class="section heading"><h2>Lista consolidada</h2><div class="bar">${groups.length?btn("Imprimir / Salvar PDF","pdf","","primary")+btn("Preparar e-mail","draft"):''}</div></div>`+
+ `<div class="section heading"><h2>Lista consolidada</h2><div class="bar">${groups.length?btn("Imprimir / Salvar PDF","pdf","","primary"):''}</div></div>`+
  (groups.length?table(["Componente","Oferta escolhida","Qtde.","Placas"],groups.map(g=>[`<strong>${esc(g.p.name)}</strong><br><small>${esc(g.p.code)}</small>`,`${esc(g.a.seller)} · ${esc(g.a.sku||"—")}<br>${link(g.a.url)}`,g.qty,esc([...g.boards].join(", "))])):empty("Selecione pelo menos uma ordem com pedido pendente."))+
  (filtered.length?`<div class="section"><div class="heading"><h2>Detalhe por placa</h2></div>${table(["Placa / OS","Referência e defeito","Fornecedor","Qtde."],filtered.map(({o,x,a,qty})=>[`${esc(o.board)} / ${orderNo(o.id)}`,`${esc(x.ref)} · ${esc(x.failure)}`,esc(a.seller),qty]))}</div>`:"");
 }
-function catalog(){
- const m=model(catId);
- if(m)return hero("BOM",m.name,m.rev,btn("‹ Modelos","catback")+btn("Defeitos e testes padrão","templates",m.id)+btn("Importar CSV","importbom",m.id)+btn("+ Item da BOM","bom",m.id,"primary"))+
- `<p class="hint">Selecione um componente para cadastrar outras ofertas de compra.</p>`+
- (m.bom.length?table(["Referência","Componente","Código","Ofertas"],m.bom.map(x=>{const p=part(x.part);return [esc(x.ref),esc(p.name),esc(p.code),btn(`${p.offers.length} oferta(s)`,"part",p.id)]}),465):empty("Adicione uma referência ao modelo."));
- return hero("CADASTRO","Placas e modelos","Identifique as placas e mantenha uma BOM por revisão.",btn("+ Placa","newboard","","primary")+btn("+ Modelo","newmodel"))+
- `<div class="heading"><h2>Placas cadastradas</h2></div>
- <p class="hint">A placa entra na fila de manutenção quando você abre uma ordem.</p>
- <div class="board-grid">${data.boards.map(b=>{
+function boardCards(){
+ const list=data.boards.filter(b=>(!boardFilter||(boardFilter==="Com OS aberta"?!!activeOrder(b.id):conditionOf(b)===boardFilter))&&norm([b.id,label(b.id),model(b.model).rev,b.location,b.serial,b.machine,b.manufacturer,b.notes].join(" ")).includes(norm(boardQuery)));
+ return list.map(b=>{
  const opened=activeOrder(b.id);
  return `<article class="panel board-card"><div class="board-title"><div class="id">${esc(b.id)}</div><div><h3>Placa ${esc(b.id)}</h3><small>${esc(label(b.id))} · ${esc(model(b.model).rev)}</small></div></div>
- <div>${opened?badge(opened.status):'<small>Sem ordem aberta</small>'}${b.location?` <small>· ${esc(b.location)}</small>`:""}</div>
- <div class="bar">${opened?btn("Acompanhar "+orderNo(opened.id),"open",opened.id,"primary"):btn("Cadastrar ordem","neworder",b.id,"primary")}${btn("Histórico","boardhistory",b.id)}</div></article>`;
- }).join("")}</div>
- <div class="section heading"><h2>Modelos e revisões</h2></div><div class="stack">${data.models.map(m=>`<div class="panel heading"><div><h3>${esc(m.name)}</h3><small>${esc(m.rev)} · ${m.bom.length} referência(s)</small></div>${btn("Ver BOM","model",m.id)}</div>`).join("")}</div>`;
+ ${b.photo?`<img class="model-image" src="${src(b.photo)}" alt="Identificação da placa">`:""}
+ <div class="bar">${conditionBadge(b)}${opened?badge(opened.status):'<small>Sem OS aberta</small>'}</div>
+ <p class="muted">${esc(b.location||"Localização não informada")}${b.machine?" · "+esc(b.machine):""}${b.serial?" · Série "+esc(b.serial):""}</p>
+ <div class="bar">${opened?btn("Acompanhar "+orderNo(opened.id),"open",opened.id,"primary"):btn("Cadastrar ordem","neworder",b.id,"primary")}${btn("Histórico","boardhistory",b.id)}${btn("Editar","editboard",b.id)}${btn("QR / etiqueta","qrboard",b.id)}</div></article>`;
+ }).join("")||empty("Nenhuma placa corresponde aos filtros.");
 }
+function catalog(){
+ return hero("CADASTRO","Placas cadastradas","Identificação, condição e histórico individual de cada placa.",btn("+ Placa","newboard","","primary")+btn("Modelos","gotomodels"))+
+ `<div class="toolbar"><input id="board-search" placeholder="Buscar etiqueta, modelo, máquina, localização ou série" aria-label="Buscar placas" value="${esc(boardQuery)}"><select id="board-filter" aria-label="Filtrar placas">${opts([["","Todas as condições"],...pair(conditions),["Com OS aberta","Com OS aberta"]],boardFilter)}</select></div><div id="board-list" class="board-grid">${boardCards()}</div>`;
+}
+function modelsScreen(){
+ const m=model(catId);
+ if(m)return hero("BOM",m.name,m.rev,btn("‹ Modelos","catback")+btn("Defeitos e testes padrão","templates",m.id)+btn("Importar CSV","importbom",m.id)+btn("+ Item da BOM","bom",m.id,"primary"))+
+ '<p class="hint">Selecione um componente para cadastrar outras ofertas de compra.</p>'+
+ (m.bom.length?table(["Referência","Componente","Código","Ofertas"],m.bom.map(x=>{const p=part(x.part);return [esc(x.ref),esc(p.name),esc(p.code),btn(p.offers.length+" oferta(s)","part",p.id)]}),465):empty("Adicione uma referência ao modelo."));
+ return hero("CATÁLOGO","Modelos e componentes","Modelos, revisões, defeitos padrão e componentes.",btn("+ Modelo","newmodel","","primary"))+
+ `<div class="heading"><h2>Modelos e revisões</h2></div><div class="stack">${data.models.map(m=>`<div class="panel heading"><div><h3>${esc(m.name)}</h3><small>${esc(m.rev)} · ${m.bom.length} referência(s)</small></div>${btn("Ver BOM","model",m.id)}</div>`).join("")||empty("Nenhum modelo cadastrado.")}</div>
+ <div class="section heading"><h2>Catálogo de componentes</h2></div>${data.parts.length?table(["Componente","Código","Ofertas"],data.parts.map(p=>[esc(p.name),esc(p.code),btn(p.offers.length+" oferta(s)","part",p.id)]),360):empty("Nenhum componente cadastrado.")}`;
+}
+function dashboard(){
+ const opened=data.orders.filter(o=>o.status!=="Finalizada"),done=data.orders.length-opened.length;
+ const stats=[["Placas cadastradas",data.boards.length,"catalogo"],["Ordens abertas",opened.length,"fila"],["Aguardando peças",opened.filter(o=>o.status==="Aguardando peça").length,"compras"],["Reparos concluídos",done,"historico"]];
+ return hero("MANUTENÇÃO","Visão geral","Acompanhe os indicadores da sua bancada.",btn("+ Abrir ordem","neworder","","primary")+btn("+ Placa","newboard"))+
+ `<div class="dashboard-metrics">${stats.map(([t,n,v])=>`<button class="metric" data-v="${v}"><small>${esc(t)}</small><b>${n}</b></button>`).join("")}</div>
+ <div class="grid section"><section class="panel"><div class="heading"><h2>Ordens em andamento</h2></div>${lanes.map(l=>{const n=opened.filter(o=>laneOf(o.status)===l.key).length;return `<div class="spaced"><div class="heading"><small>${esc(l.title)}</small><strong>${n}</strong></div><div class="progress"><span style="width:${opened.length?n/opened.length*100:0}%"></span></div></div>`}).join("")}</section>
+ <section class="panel"><h2>Indicadores</h2><div class="metrics section"><div class="metric"><small>Concluídas / total</small><b>${data.orders.length?Math.round(done/data.orders.length*100):0}%</b></div><div class="metric"><small>Urgentes</small><b>${opened.filter(o=>priorityOf(o)==="Urgente").length}</b></div><div class="metric"><small>Vencidas</small><b>${opened.filter(overdue).length}</b></div></div><p class="hint">Os indicadores refletem os registros deste navegador.</p></section></div>
+ <div class="section heading"><h2>Próximas ações</h2>${btn("Todas as ordens","gotofila")}</div><div class="stack">${opened.slice().sort(sortPriority).slice(0,6).map(o=>`<button class="job panel" data-a="open" data-x="${esc(o.id)}"><span class="id">${esc(o.board)}</span><span><small class="mono">${orderNo(o.id)}</small><strong>${esc(label(o.board))}</strong></span><span>${priorityBadge(o)} ${badge(o.status)}</span><span class="note muted">${esc(o.next||o.defect)}${o.due?" · Prazo "+esc(formatDate(o.due)):""}</span></button>`).join("")||empty("Nenhuma ordem aberta.")}</div>`;
+}
+function reportScreen(){
+ const done=data.orders.filter(o=>o.status==="Finalizada");
+ return hero("INDICADORES","Relatórios","Consulte e exporte os registros da bancada.",btn("Exportar ordens (CSV)","exportorders","","primary")+btn("Exportar placas (CSV)","exportboards"))+
+ `<div class="dashboard-metrics"><div class="metric"><small>Total de ordens</small><b>${data.orders.length}</b></div><div class="metric"><small>Concluídas</small><b>${done.length}</b></div><div class="metric"><small>Testes registrados</small><b>${data.orders.reduce((n,o)=>n+o.tests.length,0)}</b></div><div class="metric"><small>Peças pendentes (un.)</small><b>${pending().reduce((n,x)=>n+x.qty,0)}</b></div></div>
+ <div class="section heading"><h2>Ordens registradas</h2></div>${data.orders.length?table(["OS / Placa","Modelo","Prioridade","Situação","Entrada","Prazo","Conclusão"],data.orders.map(o=>[btn(orderNo(o.id),"open",o.id)+" · "+esc(o.board),esc(label(o.board)),priorityBadge(o),badge(o.status),esc(formatDate(o.openedAt)),esc(formatDate(o.due)),esc(formatDate(o.closedAt))]),680):empty("Nenhuma ordem registrada.")}<p class="hint">Os arquivos CSV abrem no Excel ou LibreOffice. Datas não registradas em versões anteriores permanecem vazias na exportação.</p>`;
+}
+function settingsScreen(){
+ return hero("PREFERÊNCIAS","Configurações","Aparência e segurança dos dados locais.")+
+ `<div class="grid"><section class="panel"><h2>Aparência</h2><p class="hint">Alterne o tema usando os botões Claro e Escuro no cabeçalho.</p><p class="muted">A escolha fica salva neste dispositivo.</p></section>
+ <section class="panel"><h2>Backup e restauração</h2><p class="hint">Salve todos os cadastros, ordens, fotos e componentes em um arquivo JSON. A restauração substitui os dados locais somente após confirmação.</p><div class="bar">${btn("Baixar backup","backup","","primary")}${btn("Restaurar backup","restore")}</div></section>
+ <section class="panel"><h2>Armazenamento</h2><p class="hint">${local?"Os dados são salvos neste navegador.":"O armazenamento está indisponível; exporte um backup antes de fechar."}</p><p class="muted">Google Drive, sincronização entre dispositivos e contas de usuário ainda não estão conectados.</p></section></div>`;
+}
+
 function render(){
  document.querySelectorAll("nav button").forEach(b=>{const active=b.dataset.v===(view==="ordem"?"fila":view);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
- app.innerHTML=(view==="ordem"?orderScreen():view==="compras"?purchases():view==="catalogo"?catalog():queue(view==="historico"))+`<p class="footer">${local?"Dados de exemplo e alterações ficam neste navegador.":"Dados temporários enquanto este arquivo estiver aberto."}</p>`;
+ const pages={dashboard,compras:purchases,catalogo:catalog,modelos:modelsScreen,relatorios:reportScreen,config:settingsScreen,ordem:orderScreen,fila:()=>queue(false),historico:()=>queue(true)};
+ app.innerHTML=(pages[view]||dashboard)()+`<p class="footer">${local?"Armazenamento local · Dados deste navegador.":"Dados temporários · Exporte um backup antes de fechar."}</p>`;
  const search=document.getElementById("search");
  if(search)search.oninput=()=>{if(search.value!==exactBoard)exactBoard="";query=search.value;updateQueue()};
-
+ const pf=document.getElementById("priority-filter");if(pf)pf.onchange=()=>{priorityFilter=pf.value;updateQueue()};
+ const bs=document.getElementById("board-search");if(bs)bs.oninput=()=>{boardQuery=bs.value;document.getElementById("board-list").innerHTML=boardCards()};
+ const bf=document.getElementById("board-filter");if(bf)bf.onchange=()=>{boardFilter=bf.value;document.getElementById("board-list").innerHTML=boardCards()};
 }
 function log(o,text){o.notes.push({date:date(),text})}
 function addOffer(p,after){
@@ -445,14 +520,31 @@ function addOffer(p,after){
   p.offers.push(a);save("Oferta cadastrada no componente");if(after){after(a);return false}
  });
 }
-function addBoard(){
- form("Cadastrar placa",field("Etiqueta da placa",inp("id","","text","required maxlength=24"))+
- field("Modelo e revisão",sel("model",data.models.map(m=>[m.id,`${m.name} · ${m.rev}`])))+
- field("Localização",inp("location","","text","maxlength=80")),d=>{
-  if(!d.id.trim()||data.boards.some(b=>norm(b.id)===norm(d.id)))throw Error("Informe uma etiqueta única.");
-  data.boards.push({id:d.id.trim(),model:d.model,location:d.location.trim()});save("Placa cadastrada");view="catalogo";catId=null;
- });
+function addBoard(b=null){
+ if(!data.models.length){notice("Cadastre um modelo antes de cadastrar a placa.");go("modelos");return}
+ const locked=b&&data.orders.some(o=>o.board===b.id);
+ form(b?"Editar placa":"Cadastrar placa",field("Etiqueta da placa",inp("id",b?.id||"","text","required maxlength=24"+(b?" readonly":"")),(b?"A etiqueta é permanente para preservar o histórico.":"Use a etiqueta física de identificação."))+
+ field("Modelo e revisão",sel("model",data.models.map(m=>[m.id,m.name+" · "+m.rev]),b?.model,locked?"disabled":"") ,locked?"Modelo fixado pelo histórico de manutenção.":"")+
+ (!b?'<button type="button" class="linkbtn" data-a="modelshortcut">+ Cadastrar novo modelo</button>':"")+
+ field("Localização atual",inp("location",b?.location||"","text","maxlength=80"))+
+ field("Condição da placa",sel("condition",pair(conditions),b?conditionOf(b):"Aguardando avaliação"))+
+ '<details class="extra-fields"><summary>Informações complementares</summary>'+
+ field("Número de série",inp("serial",b?.serial||"","text","maxlength=80"))+
+ field("Máquina de origem",inp("machine",b?.machine||"","text","maxlength=100"))+
+ field("Fabricante",inp("manufacturer",b?.manufacturer||"","text","maxlength=100"))+
+ field("Observações",area("notes",b?.notes||"","maxlength=1500"))+
+ (b?.photo?'<img class="model-image" src="'+src(b.photo)+'" alt="Foto atual"><label class="check"><input type="checkbox" name="removePhoto"> Remover foto atual</label>':"")+
+ field("Foto de identificação",upload())+'</details>',async d=>{
+  const labelId=d.id.trim(),modelId=locked?b.model:d.model;
+  if(!labelId||data.boards.some(q=>q!==b&&norm(q.id)===norm(labelId)))throw Error("Informe uma etiqueta única.");
+  if(!model(modelId))throw Error("Selecione um modelo válido.");
+  const photo=await photoFile(d.file);
+  const next={model:modelId,location:d.location.trim(),condition:d.condition,serial:d.serial.trim(),machine:d.machine.trim(),manufacturer:d.manufacturer.trim(),notes:d.notes.trim(),photo:photo||(d.removePhoto?"":b?.photo||"")};
+  if(b)Object.assign(b,next);else data.boards.push({id:labelId,createdAt:isoNow(),...next});
+  save(b?"Placa atualizada":"Placa cadastrada");view="catalogo";catId=null;boardQuery="";boardFilter="";
+ },null,b?"Salvar alterações":"Salvar placa");
 }
+
 function requestPart(o,prev={}){
  const b=model(board(o.board).model);
  const refs=b.bom.map(x=>[x.ref,`${x.ref} · ${part(x.part).name}`]);
@@ -536,6 +628,72 @@ function printList(draft=false){
  <h2>Detalhamento por placa e ordem</h2>${table(["Placa e OS","Defeito e referência","Qtd.","Componente / fornecedor"],rows.map(r=>[`${esc(r.o.board)} · ${orderNo(r.o.id)}`,`${esc(r.o.defect)}<br>${esc(r.x.ref)} · ${esc(r.x.failure)}`,r.qty,`${esc(r.p.code)} · ${esc(r.a.seller)}`]),0)}`;
  window.print();
 }
+
+function downloadFile(name,content,type){
+ const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement("a");
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function csvCell(v){let t=String(v??"");if(/^[\s]*[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'}
+function exportCSV(name,rows){downloadFile(name,"\uFEFF"+rows.map(row=>row.map(csvCell).join(";")).join("\r\n"),"text/csv;charset=utf-8")}
+function exportOrders(){exportCSV("bancada-ordens-"+todayLocal()+".csv",[["OS","Placa","Modelo","Revisão","Prioridade","Situação","Entrada","Previsão","Conclusão","Defeito","Diagnóstico","Próxima ação","Serviço realizado","Firmware"],...data.orders.map(o=>[orderNo(o.id),o.board,label(o.board),model(board(o.board).model).rev,priorityOf(o),o.status,o.openedAt,o.due,o.closedAt,o.defect,o.diagnosis,o.next,o.resolution,o.firmware])])}
+function exportBoards(){exportCSV("bancada-placas-"+todayLocal()+".csv",[["Etiqueta","Modelo","Revisão","Condição","Localização","Série","Máquina","Fabricante","Observações"],...data.boards.map(b=>[b.id,label(b.id),model(b.model).rev,conditionOf(b),b.location,b.serial,b.machine,b.manufacturer,b.notes])])}
+function checkBackup(d){
+ const fail=()=>{throw Error("Backup incompatível ou com registros inválidos. Nenhum dado foi substituído.")};
+ const object=x=>x&&typeof x==="object"&&!Array.isArray(x);
+ const str=x=>typeof x==="string",arr=Array.isArray;
+ const unique=(a,key)=>new Set(a.map(x=>String(x[key]))).size===a.length;
+ if(!object(d)||!["boards","models","parts","orders"].every(k=>arr(d[k])&&d[k].every(object)))fail();
+ if(!["boards","models","parts","orders"].every(k=>unique(d[k],"id")))fail();
+ if(d.parts.some(p=>!str(p.id)||!str(p.name)||!str(p.code)||!arr(p.offers)||!p.offers.every(a=>object(a)&&str(a.id)&&str(a.seller)&&str(a.sku)&&str(a.url))||!unique(p.offers,"id")))fail();
+ const parts=new Map(d.parts.map(p=>[p.id,p]));
+ if(d.models.some(m=>!str(m.id)||!str(m.name)||!str(m.rev)||!arr(m.bom)||!m.bom.every(x=>object(x)&&str(x.ref)&&parts.has(x.part))||!arr(m.defects)||!m.defects.every(str)||!arr(m.testTemplates)||!m.testTemplates.every(t=>object(t)&&str(t.name)&&str(t.expected))))fail();
+ const models=new Set(d.models.map(m=>m.id));
+ if(d.boards.some(b=>!str(b.id)||!b.id.trim()||!models.has(b.model)||!str(b.location)||["serial","machine","manufacturer","notes","photo"].some(k=>b[k]!=null&&!str(b[k]))))fail();
+ const boards=new Set(d.boards.map(b=>b.id));
+ const optString=(o,keys)=>keys.every(k=>o[k]==null||str(o[k]));
+ if(d.orders.some(o=>!Number.isSafeInteger(o.id)||!boards.has(o.board)||!statuses.includes(o.status)||!str(o.defect)||!str(o.next)||!str(o.diagnosis)||!optString(o,["openedAt","due","closedAt","priority","resolution","firmware"])||!arr(o.photos)||!o.photos.every(p=>object(p)&&str(p.img)&&str(p.caption))||!arr(o.tests)||!o.tests.every(t=>object(t)&&str(t.name)&&str(t.expected)&&str(t.measured)&&str(t.result)&&str(t.date)&&optString(t,["photo"]))||!arr(o.notes)||!o.notes.every(n=>object(n)&&str(n.date)&&str(n.text))||!arr(o.parts)||!o.parts.every(x=>object(x)&&str(x.id)&&str(x.ref)&&str(x.failure)&&parts.get(x.part)?.offers.some(a=>a.id===x.offer)&&Number.isInteger(x.qty)&&x.qty>0&&Number.isInteger(x.received)&&x.received>=0&&x.received<=x.qty)))fail();
+ const active=d.orders.filter(o=>o.status!=="Finalizada");if(new Set(active.map(o=>o.board)).size!==active.length)fail();
+ if(!str(d.email))d.email="";
+ return d;
+}
+function restoreBackup(){
+ form("Restaurar backup",'<p class="hint">Atenção: os registros atuais deste navegador serão substituídos. Baixe um backup antes de continuar.</p>'+field("Arquivo JSON",'<input type="file" name="backup" accept=".json,application/json" required>')+'<label class="check spaced"><input type="checkbox" name="confirm" required> Confirmo a substituição dos dados locais</label>',async d=>{
+  if(!d.confirm||!d.backup?.size)throw Error("Selecione o arquivo e confirme a substituição.");
+  let file;try{file=JSON.parse(await d.backup.text())}catch{throw Error("Não foi possível ler este JSON.")}
+  if(file?.format!=="bancada-placas"||file.version!==1)throw Error("Selecione um backup exportado pelo sistema Bancada.");
+  const next=checkBackup(file.data);
+  try{localStorage.setItem(KEY,JSON.stringify(next))}catch{throw Error("O navegador não conseguiu armazenar o backup. Os dados atuais foram preservados.")}
+  data=next;local=true;selected=new Set(pending().map(r=>String(r.o.id)));view="dashboard";catId=null;osId=null;notice("Backup restaurado com sucesso.");
+ },null,"Restaurar dados");
+}
+/* QR: byte mode, version 5-L, one Reed-Solomon block, fixed mask 0. */
+function qrSVG(payload){
+ const bytes=Array.from(new TextEncoder().encode(payload));if(bytes.length>106)throw Error("Etiqueta longa demais para o QR.");
+ const bits=[],push=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>>i)&1)};
+ push(4,4);push(bytes.length,8);bytes.forEach(b=>push(b,8));push(0,Math.min(4,864-bits.length));while(bits.length%8)bits.push(0);
+ const dataWords=[];for(let i=0;i<bits.length;i+=8)dataWords.push(bits.slice(i,i+8).reduce((a,b)=>a*2+b,0));for(let p=0;dataWords.length<108;p++)dataWords.push(p%2?17:236);
+ const mul=(a,b)=>{let v=0;while(b){if(b&1)v^=a;b>>=1;a<<=1;if(a&256)a^=285}return v};
+ let poly=[1],root=1;for(let i=0;i<26;i++){const q=Array(poly.length+1).fill(0);poly.forEach((p,j)=>{q[j]^=p;q[j+1]^=mul(p,root)});poly=q;root=mul(root,2)}
+ const rem=Array(26).fill(0);for(const b of dataWords){const factor=b^rem.shift();rem.push(0);for(let j=0;j<26;j++)rem[j]^=mul(poly[j+1],factor)}
+ const words=dataWords.concat(rem),n=37,M=Array.from({length:n},()=>Array(n).fill(null));
+ const set=(x,y,v)=>{if(x>=0&&y>=0&&x<n&&y<n)M[y][x]=v?1:0};
+ function finder(x,y){for(let dy=-1;dy<=7;dy++)for(let dx=-1;dx<=7;dx++){const inside=dx>=0&&dx<=6&&dy>=0&&dy<=6;set(x+dx,y+dy,inside&&(dx===0||dx===6||dy===0||dy===6||(dx>=2&&dx<=4&&dy>=2&&dy<=4)))}}
+ finder(0,0);finder(n-7,0);finder(0,n-7);
+ for(let i=8;i<n-8;i++){set(i,6,i%2===0);set(6,i,i%2===0)}
+ for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(30+dx,30+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);
+ const f=0x77c4,fb=i=>(f>>>i)&1;
+ for(let i=0;i<=5;i++)set(8,i,fb(i));set(8,7,fb(6));set(8,8,fb(7));set(7,8,fb(8));for(let i=9;i<15;i++)set(14-i,8,fb(i));
+ for(let i=0;i<8;i++)set(n-1-i,8,fb(i));for(let i=8;i<15;i++)set(8,n-15+i,fb(i));set(8,n-8,1);
+ let k=0,up=true;
+ for(let x=n-1;x>=1;x-=2){if(x===6)x--;for(let t=0;t<n;t++){const y=up?n-1-t:t;for(let j=0;j<2;j++){const xx=x-j;if(M[y][xx]!==null)continue;const b=k<words.length*8?(words[k>>3]>>>(7-(k&7)))&1:0;M[y][xx]=b^((xx+y)%2===0?1:0);k++}}up=!up}
+ let path="";for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(M[y][x])path+="M"+(x+4)+" "+(y+4)+"h1v1h-1z";
+ return '<svg class="asset-qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="QR Code da placa"><rect width="45" height="45" fill="white"/><path d="'+path+'" fill="black"/></svg>';
+}
+function qrLink(b){const u=new URL(location.origin+location.pathname);u.searchParams.set("placa",b.id);return u.href}
+function qrLabel(b){let url=qrLink(b),fallback=new TextEncoder().encode(url).length>106;if(fallback)url="PLACA:"+b.id;return '<div class="qr-label">'+qrSVG(url)+'<strong>Placa '+esc(b.id)+'</strong><small>'+esc(label(b.id))+' · '+esc(model(b.model).rev)+'</small></div>'+(fallback?'<p class="hint">Etiqueta extensa: o QR contém a identificação, não um link.</p>':"")}
+function qrBoard(b){form("Etiqueta de identificação",qrLabel(b)+'<p class="hint">Ao ler o QR, o navegador abre a busca pela placa. Os dados só aparecem se estiverem cadastrados naquele navegador.</p><div class="bar"><button type="button" class="btn primary" data-a="printqr" data-x="'+esc(b.id)+'">Imprimir etiqueta</button></div>',()=>{},el=>{el.querySelector('[type=submit]').hidden=true})}
+function printQR(b){document.getElementById("print").innerHTML=qrLabel(b);window.print()}
+
 document.addEventListener("change",e=>{
  if(!e.target.dataset.pick)return;
  const key=e.target.dataset.pick;
@@ -566,19 +724,35 @@ document.addEventListener("click",e=>{
  case "open":openOrder(x);break;
  case "tab":tab=x;render();break;
  case "newboard":addBoard();break;
+ case "editboard":addBoard(board(x));break;
+ case "gotomodels":go("modelos");break;
+ case "modelshortcut":if(confirm("Abrir o cadastro de modelo? Os campos ainda não salvos da placa serão descartados.")){modal.close();go("modelos");document.querySelector('[data-a="newmodel"]')?.click()}break;
+ case "ordermeta":{
+  const job=order(x);
+  form("Prioridade e prazo",field("Prioridade",sel("priority",pair(priorities),priorityOf(job)))+dateFields(job),d=>{
+   if(d.due&&d.openedAt&&d.due<d.openedAt)throw Error("A previsão não pode anteceder a entrada.");
+   job.priority=d.priority;job.openedAt=d.openedAt;job.due=d.due;log(job,"Prioridade e prazo atualizados.");save();
+  });break;
+ }
+ case "backup":downloadFile("bancada-backup-"+todayLocal()+".json",JSON.stringify({format:"bancada-placas",version:1,exportedAt:isoNow(),data},null,2),"application/json");notice("Backup exportado.");break;
+ case "restore":restoreBackup();break;
+ case "exportorders":exportOrders();break;
+ case "exportboards":exportBoards();break;
+ case "qrboard":qrBoard(board(x));break;
+ case "printqr":printQR(board(x));break;
  case "gotoboards":go("catalogo");break;
  case "newmodel":form("Cadastrar modelo",field("Nome do modelo",inp("name","","text","required maxlength=70"))+field("Revisão",inp("rev","","text","required maxlength=32"))+
  templateFields({defects:[],testTemplates:[]}),d=>{
   if(!d.name.trim()||!d.rev.trim())throw Error("Informe nome e revisão.");
   if(data.models.some(m=>norm(m.name)===norm(d.name)&&norm(m.rev)===norm(d.rev)))throw Error("Este modelo e revisão já estão cadastrados.");
   const m={id:id(),name:d.name.trim(),rev:d.rev.trim(),bom:[]};applyTemplates(m,d);
-  catId=m.id;data.models.push(m);save("Modelo cadastrado");
+  catId=m.id;view="modelos";data.models.push(m);save("Modelo cadastrado");
  });break;
  case "templates":{
   const m=model(x);
   form("Defeitos e testes padrão",`<p class="hint">${esc(m.name)} · ${esc(m.rev)}</p>`+templateFields(m),d=>{applyTemplates(m,d);save("Opções padrão atualizadas")});break;
  }
- case "model":catId=x;render();break;
+ case "model":view="modelos";catId=x;render();break;
  case "catback":catId=null;render();break;
  case "part":partDetails(part(x));break;
  case "importbom":importBom(model(x));break;
@@ -607,6 +781,7 @@ document.addEventListener("click",e=>{
   if(!free.length){notice("As placas cadastradas já têm uma ordem aberta. Cadastre outra placa para abrir uma nova OS.");go("catalogo");break}
   const start=x||free[0].id,m=model(board(start).model);
   form("Cadastrar ordem de serviço",field("Placa",sel("board",free.map(b=>[b.id,`Placa ${b.id} · ${label(b.id)}`]),start))+
+  field("Prioridade",sel("priority",pair(priorities),"Normal"))+dateFields({openedAt:todayLocal(),due:""})+
   field("Defeito padrão",sel("standard",[["","Selecionar ou escrever abaixo"],...pair(m.defects)],""))+
   field("Defeito relatado ou serviço a fazer",area("defect","","required maxlength=500"))+
   `<label class="check spaced"><input type="checkbox" name="reuse"> Salvar como defeito padrão deste modelo e revisão</label>`+
@@ -614,9 +789,10 @@ document.addEventListener("click",e=>{
    if(!d.defect.trim())throw Error("Informe o serviço solicitado.");
    if(activeOrder(d.board))throw Error("Esta placa já tem uma ordem aberta.");
    const img=await photoFile(d.file),no=Math.max(0,...data.orders.map(q=>q.id))+1;
-   const job={id:no,board:d.board,defect:d.defect.trim(),status:"Recebida",next:"Fazer a análise inicial.",diagnosis:"",photos:img?[{img,caption:"Foto de entrada"}]:[],tests:[],parts:[],notes:[]};
+   if(d.due&&d.openedAt&&d.due<d.openedAt)throw Error("A previsão não pode anteceder a entrada.");
+   const job={id:no,board:d.board,priority:d.priority,openedAt:d.openedAt,due:d.due,createdAt:isoNow(),defect:d.defect.trim(),status:"Recebida",next:"Fazer a análise inicial.",diagnosis:"",photos:img?[{img,caption:"Foto de entrada"}]:[],tests:[],parts:[],notes:[]};
    if(d.reuse){const defaults=model(board(d.board).model).defects;if(!defaults.some(item=>norm(item)===norm(job.defect)))defaults.push(job.defect)}
-   log(job,"Ordem aberta.");data.orders.push(job);save("Ordem aberta");openOrder(no);
+   log(job,"Ordem aberta.");if(conditionOf(board(d.board))==="Não avaliada")board(d.board).condition="Aguardando avaliação";data.orders.push(job);save("Ordem aberta");openOrder(no);
   },el=>{
    el.elements.board.onchange=()=>{const next=model(board(el.elements.board.value).model);el.elements.standard.innerHTML=opts([["","Selecionar ou escrever abaixo"],...pair(next.defects)])};
    el.elements.standard.onchange=()=>{if(el.elements.standard.value)el.elements.defect.value=el.elements.standard.value};
@@ -688,6 +864,7 @@ document.addEventListener("click",e=>{
  }
 });
 for(const r of pending())selected.add(String(r.o.id));
+const linkedPlate=new URLSearchParams(location.search).get("placa");if(linkedPlate){view="catalogo";boardQuery=linkedPlate}
 render();
 </script>
 </body>
