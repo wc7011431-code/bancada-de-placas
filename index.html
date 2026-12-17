@@ -330,17 +330,46 @@ body{overscroll-behavior-y:none}
 .qc-task .field{min-width:0}.qc-row .tag{white-space:normal}
 }
 @media screen and (max-width:760px){.qc-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.qc-row .bar{width:100%;justify-content:space-between}.qc-task .grid{gap:0}}
+
+@media screen{
+.hub-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px}
+.hub-overview>div{display:flex;flex-direction:column;gap:4px;padding:0 8px;border-right:1px solid var(--line)}
+.hub-overview>div:last-child{border-right:0}.hub-overview b{font-size:26px;line-height:1.2;color:var(--ink)}
+.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.module-card{display:flex;flex-direction:column;align-items:stretch;min-width:0;text-align:left;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);box-shadow:var(--shadow);border-top:3px solid var(--mod);transition:border-color .15s,transform .15s;gap:6px}
+.module-card:hover{border-color:var(--mod);transform:translateY(-1px)}
+.module-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.module-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--mod-bg,var(--mint));color:var(--mod,var(--green));flex:none}
+.module-icon svg{width:24px;height:24px}.module-arrow{width:19px;height:19px;flex:none;color:var(--muted)}
+.module-card h2{font-size:20px;letter-spacing:-.02em;line-height:1.2}
+.module-card p{font-size:13px;color:var(--muted);line-height:1.45;min-height:38px}
+.module-stat{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.module-stat b{font-size:25px;color:var(--mod);line-height:1}.module-stat small{font-size:12px}
+.module-access{font-size:12px;font-weight:650;color:var(--mod);margin-top:5px}
+.module-green{--mod:#15803d;--mod-bg:#dcfce7}.module-blue{--mod:#1d4ed8;--mod-bg:#dbeafe}.module-orange{--mod:#c2410c;--mod-bg:#ffedd5}
+.module-violet{--mod:#6d28d9;--mod-bg:#ede9fe}.module-amber{--mod:#92400e;--mod-bg:#fef3c7}.module-cyan{--mod:#0e7490;--mod-bg:#cffafe}
+:root[data-theme="dark"] .module-green{--mod:#86efac;--mod-bg:#203e31}:root[data-theme="dark"] .module-blue{--mod:#93c5fd;--mod-bg:#233c5b}:root[data-theme="dark"] .module-orange{--mod:#fdba74;--mod-bg:#493321}
+:root[data-theme="dark"] .module-violet{--mod:#c4b5fd;--mod-bg:#352a50}:root[data-theme="dark"] .module-amber{--mod:#fde047;--mod-bg:#41391e}:root[data-theme="dark"] .module-cyan{--mod:#67e8f9;--mod-bg:#1d3c49}
+.module-support{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.module-link{display:flex;text-align:left;align-items:center;gap:10px;min-width:0;color:var(--ink)}
+.module-link>span:nth-child(2){flex:1;min-width:0;display:grid;gap:3px}.module-link .module-icon{width:36px;height:36px}.module-link .module-icon svg{width:19px;height:19px}
+.stock-info{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;margin:12px 0}.stock-info>div{display:grid;gap:4px;min-width:0}.stock-info b{overflow-wrap:anywhere}
+.stock-card .bar{flex-wrap:wrap}
+}
+@media screen and (max-width:1000px){.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:760px){.hub-overview{gap:5px;padding:12px 7px}.hub-overview>div{padding:0 5px}.hub-overview small{font-size:11px;line-height:1.3}.hub-overview b{font-size:23px}.module-grid{gap:9px}.module-card{padding:12px;gap:5px}.module-card h2{font-size:17px}.module-icon{width:39px;height:39px}.module-card p{font-size:12px;min-height:51px}.module-stat{gap:5px}.module-stat b{font-size:22px}.module-stat small{font-size:11px}.module-support{grid-template-columns:1fr}.stock-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:340px){.module-grid{grid-template-columns:1fr}.module-card p{min-height:0}}
 </style>
 </head>
 <body>
 <header><div class="inner"><div class="brand"><span class="mark" aria-hidden="true">B</span>Bancada</div><div class="header-controls"><button type="button" id="pwa-install" class="btn primary pwa-install" hidden title="Instalar aplicativo" aria-label="Instalar aplicativo"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Instalar app</span></button><span class="demo">Demonstração</span><div class="theme-switch" role="group" aria-label="Tema visual"><button type="button" data-theme-choice="light" aria-pressed="true" title="Tema claro"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Claro</button><button type="button" data-theme-choice="dark" aria-pressed="false" title="Tema escuro"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/></svg>Escuro</button></div></div></div></header>
 <aside id="pwa-offer" class="pwa-offer" aria-label="Instalar Bancada de Placas" hidden><div class="pwa-offer-head"><img src="/icon-192.png" alt="" width="48" height="48"><div><h3>Instale o Bancada de Placas</h3><p>Tenha o aplicativo na tela inicial e acesse seus registros até sem internet.</p></div></div><p id="pwa-help" class="hint" role="status" hidden></p><div class="pwa-offer-actions"><button type="button" class="btn ghost" id="pwa-dismiss">Agora não</button><button type="button" class="btn primary" id="pwa-accept">Instalar agora</button></div></aside>
 <div class="layout">
-<nav class="desktop-nav" aria-label="Menu principal"><button type="button" data-v="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Visão geral</span></button><button type="button" data-v="producao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l6 4V7l6 4V3h5v18ZM7 17h2m4 0h2"/></svg><span>Produção</span></button><button type="button" data-v="qualidade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6l8-4Z"/><path d="m8 12 3 3 5-6"/></svg><span>Qualidade</span></button><button type="button" data-v="fila"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4"/></svg><span>Ordens</span></button><button type="button" data-v="catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><span>Placas</span></button><button type="button" data-v="modelos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Modelos e peças</span></button><button type="button" data-v="compras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Compras</span></button><button type="button" data-v="historico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 3 7M3 4v8h8M12 7v5l4 2"/></svg><span>Histórico</span></button><button type="button" data-v="relatorios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V6m5 10V9"/></svg><span>Relatórios</span></button><button type="button" data-v="config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.4-2 .9-2.2-1.2-2.1 2.1 1.2 2.2-.9 2L1 12l.4 2.9 2.5.6.9 2-1.2 2.2 2.1 2.1 2.2-1.2 2 .9L10 24m4-21 .6 2.4 2 .9 2.2-1.2 2.1 2.1-1.2 2.2.9 2L23 12l-.4 2.9-2.5.6-.9 2 1.2 2.2-2.1 2.1-2.2-1.2-2 .9L14 24" transform="translate(1 0) scale(.92 .88)"/></svg><span>Configurações</span></button></nav>
+<nav class="desktop-nav" aria-label="Menu principal"><button type="button" data-v="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Painel de controle</span></button><button type="button" data-v="manutencao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6a5 5 0 0 0-6 6L3 17a2.8 2.8 0 0 0 4 4l5-5a5 5 0 0 0 6-6l-3 3-4-4 3-3Z"/></svg><span>Manutenção</span></button><button type="button" data-v="estoque"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10M7 5l10 4"/></svg><span>Estoque</span></button><button type="button" data-v="producao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l6 4V7l6 4V3h5v18ZM7 17h2m4 0h2"/></svg><span>Produção</span></button><button type="button" data-v="qualidade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6l8-4Z"/><path d="m8 12 3 3 5-6"/></svg><span>Qualidade</span></button><button type="button" data-v="fila"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4"/></svg><span>Ordens</span></button><button type="button" data-v="catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><span>Placas</span></button><button type="button" data-v="modelos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Modelos e peças</span></button><button type="button" data-v="compras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Compras</span></button><button type="button" data-v="historico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 3 7M3 4v8h8M12 7v5l4 2"/></svg><span>Histórico</span></button><button type="button" data-v="relatorios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V6m5 10V9"/></svg><span>Relatórios</span></button><button type="button" data-v="config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.4-2 .9-2.2-1.2-2.1 2.1 1.2 2.2-.9 2L1 12l.4 2.9 2.5.6.9 2-1.2 2.2 2.1 2.1 2.2-1.2 2 .9L10 24m4-21 .6 2.4 2 .9 2.2-1.2 2.1 2.1-1.2 2.2.9 2L23 12l-.4 2.9-2.5.6-.9 2 1.2 2.2-2.1 2.1-2.2-1.2-2 .9L14 24" transform="translate(1 0) scale(.92 .88)"/></svg><span>Configurações</span></button></nav>
 <main><div id="pwa-network" class="pwa-network" role="status" hidden></div><div id="app"></div></main>
 </div>
 <nav class="mobile-nav" aria-label="Navegação do celular"><button type="button" data-v="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Início</span></button><button type="button" data-v="fila"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4"/></svg><span>Ordens</span></button><button type="button" data-v="catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><span>Placas</span></button><button type="button" data-v="compras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Compras</span></button><button type="button" id="mobile-more" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span>Mais</span></button></nav>
-<div id="mobile-menu" class="mobile-menu" hidden><button type="button" class="mobile-scrim" aria-label="Fechar menu"></button><section class="mobile-sheet" role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title"><div class="mobile-handle"></div><div class="heading"><h2 id="mobile-menu-title">Mais opções</h2><button type="button" id="mobile-close" class="btn ghost" aria-label="Fechar menu">✕</button></div><nav aria-label="Outras seções"><button type="button" data-v="producao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l6 4V7l6 4V3h5v18ZM7 17h2m4 0h2"/></svg><span>Produção</span></button><button type="button" data-v="qualidade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6l8-4Z"/><path d="m8 12 3 3 5-6"/></svg><span>Qualidade</span></button><button type="button" data-v="modelos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Modelos e peças</span></button><button type="button" data-v="historico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 3 7M3 4v8h8M12 7v5l4 2"/></svg><span>Histórico</span></button><button type="button" data-v="relatorios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V6m5 10V9"/></svg><span>Relatórios</span></button><button type="button" data-v="config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.4-2 .9-2.2-1.2-2.1 2.1 1.2 2.2-.9 2L1 12l.4 2.9 2.5.6.9 2-1.2 2.2 2.1 2.1 2.2-1.2 2 .9L10 24m4-21 .6 2.4 2 .9 2.2-1.2 2.1 2.1-1.2 2.2.9 2L23 12l-.4 2.9-2.5.6-.9 2 1.2 2.2-2.1 2.1-2.2-1.2-2 .9L14 24" transform="translate(1 0) scale(.92 .88)"/></svg><span>Configurações</span></button></nav></section></div>
+<div id="mobile-menu" class="mobile-menu" hidden><button type="button" class="mobile-scrim" aria-label="Fechar menu"></button><section class="mobile-sheet" role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title"><div class="mobile-handle"></div><div class="heading"><h2 id="mobile-menu-title">Mais opções</h2><button type="button" id="mobile-close" class="btn ghost" aria-label="Fechar menu">✕</button></div><nav aria-label="Outras seções"><button type="button" data-v="manutencao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6a5 5 0 0 0-6 6L3 17a2.8 2.8 0 0 0 4 4l5-5a5 5 0 0 0 6-6l-3 3-4-4 3-3Z"/></svg><span>Manutenção</span></button><button type="button" data-v="estoque"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10M7 5l10 4"/></svg><span>Estoque</span></button><button type="button" data-v="producao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l6 4V7l6 4V3h5v18ZM7 17h2m4 0h2"/></svg><span>Produção</span></button><button type="button" data-v="qualidade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6l8-4Z"/><path d="m8 12 3 3 5-6"/></svg><span>Qualidade</span></button><button type="button" data-v="modelos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Modelos e peças</span></button><button type="button" data-v="historico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 3 7M3 4v8h8M12 7v5l4 2"/></svg><span>Histórico</span></button><button type="button" data-v="relatorios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V6m5 10V9"/></svg><span>Relatórios</span></button><button type="button" data-v="config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.4-2 .9-2.2-1.2-2.1 2.1 1.2 2.2-.9 2L1 12l.4 2.9 2.5.6.9 2-1.2 2.2 2.1 2.1 2.2-1.2 2 .9L10 24m4-21 .6 2.4 2 .9 2.2-1.2 2.1 2.1-1.2 2.2.9 2L23 12l-.4 2.9-2.5.6-.9 2 1.2 2.2-2.1 2.1-2.2-1.2-2 .9L14 24" transform="translate(1 0) scale(.92 .88)"/></svg><span>Configurações</span></button></nav></section></div>
 <dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
 <div id="toast" class="toast" role="status"></div>
 <section id="print" class="print-only" aria-hidden="true"></section>
@@ -348,7 +377,7 @@ body{overscroll-behavior-y:none}
 
 "use strict";
 let lotFocus="",qcBoard="",qcOS=null,qSearch="",qFilter="",videoBusy=false,dbPromise;
-function qcInit(d){d.lots??=[];d.quality??=[];return d}
+function qcInit(d){d.lots??=[];d.quality??=[];d.inventory??=[];d.stockMovements??=[];return d}
 function qcWrite(fn){const next=JSON.parse(JSON.stringify(data));qcInit(next);fn(next);localStorage.setItem(KEY,JSON.stringify(next));data=next;local=true}
 const qLot=b=>data.lots.find(l=>l.id===b.lotId);
 const qGet=k=>data.quality.find(q=>q.id===k);
@@ -504,7 +533,7 @@ function qcValidateBackup(d){
  if(d.boards.some(b=>b.lotId&&!d.lots.some(l=>l.id===b.lotId&&l.model===b.model)))fail();
  if(d.models.some(m=>m.qualityTemplate&&(!Number.isSafeInteger(m.qualityTemplate.version)||!Array.isArray(m.qualityTemplate.items)||m.qualityTemplate.items.some(t=>!t||typeof t.name!=="string"||typeof t.expected!=="string"||typeof t.id!=="string"))))fail();
  if(d.quality.some(q=>!q||typeof q.id!=="string"||!d.boards.some(b=>b.id===q.board)||!(q.os===null||d.orders.some(o=>o.id===q.os&&o.board===q.board))||!["Em teste","Aprovada","Reprovada"].includes(q.state)||!Number.isSafeInteger(q.version)||typeof q.serial!=="string"||typeof q.model!=="string"||typeof q.revision!=="string"||typeof q.responsible!=="string"||typeof q.firmware!=="string"||!Array.isArray(q.items)||q.items.some(t=>!t||typeof t.key!=="string"||typeof t.name!=="string"||!["Pendente","OK","Falhou"].includes(t.result))||(q.video&&(!Number.isFinite(q.video.duration)||q.video.duration<=0||q.video.duration>60||!Number.isSafeInteger(q.video.size)||q.video.size<=0||typeof q.video.key!=="string"||typeof q.video.name!=="string"||typeof q.video.type!=="string"||!Number.isFinite(q.video.width)||!Number.isFinite(q.video.height)))))fail();
- if(new Set(d.quality.map(q=>q.id)).size!==d.quality.length)fail();return d
+ if(new Set(d.quality.map(q=>q.id)).size!==d.quality.length)fail();return stockCheck(d)
 }
 async function qBackup(){
  const snapshot=JSON.parse(JSON.stringify(data)),videos=[...new Map(snapshot.quality.filter(q=>q.video).map(q=>[q.video.key,q.video])).values()];
@@ -535,6 +564,106 @@ async function qcAction(a,x){try{switch(a){
  case "qcshare":await qShare(qGet(x));break;
  case "qcbackup":await qBackup();break;
  }}catch(e){notice(e.message||"Não foi possível concluir.")}}
+
+</script>
+<script>
+
+let stockQuery="",stockFilter="";
+const stockEntry=k=>data.inventory.find(x=>x.part===k);
+function stockBalance(k,d=data){return d.stockMovements.filter(x=>x.part===k).reduce((n,x)=>n+x.delta,0)}
+function stockStatus(p){const e=stockEntry(p.id);if(!e)return "Não controlado";const n=stockBalance(p.id);return n===0?"Sem estoque":n<=e.min?"Estoque baixo":"Disponível"}
+const stockControlled=()=>data.parts.filter(p=>stockEntry(p.id));
+const stockLow=()=>stockControlled().filter(p=>["Sem estoque","Estoque baixo"].includes(stockStatus(p)));
+function stockBadge(p){const t=stockStatus(p);return '<span class="tag '+(t==="Sem estoque"?"fail":t==="Estoque baixo"?"wait":t==="Disponível"?"ok":"")+'">'+esc(t)+'</span>'}
+function moduleIcon(k){
+ const paths={manutencao:'<path d="M14 6a5 5 0 0 0-6 6L3 17a2.8 2.8 0 0 0 4 4l5-5a5 5 0 0 0 6-6l-3 3-4-4 3-3Z"/>',qualidade:'<path d="m12 3 8 4v5c0 5-8 9-8 9s-8-4-8-9V7l8-4Z"/><path d="m8 12 3 3 5-5"/>',producao:'<path d="M3 21V9l6 4V7l6 4V3h5v18ZM7 17h2m4 0h2"/>',estoque:'<path d="m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10M7 5l10 4"/>',compras:'<path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>',catalogo:'<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>',modelos:'<path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/>',historico:'<path d="M3 12a9 9 0 1 1 3 7M3 4v8h8M12 7v5l4 2"/>',relatorios:'<path d="M3 3v18h18M8 16v-5m5 5V6m5 10V9"/>',config:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="7"/>'};
+ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[k]||paths.catalogo)+'</svg>'
+}
+function dashboard(){
+ const open=data.orders.filter(o=>o.status!=="Finalizada"),approved=data.boards.filter(b=>qState(b)==="Aprovada").length,needs=data.boards.filter(b=>qState(b)!=="Aprovada").length,low=stockLow().length;
+ const cards=[
+ ["qualidade","Qualidade","Checklists, testes, vídeos e certificados",approved,"placas aprovadas","green"],
+ ["manutencao","Manutenção","Ordens de serviço, diagnósticos e reparos",open.length,"ordens abertas","blue"],
+ ["estoque","Estoque","Componentes, entradas, saídas e saldo mínimo",stockControlled().length,"itens controlados","orange"],
+ ["producao","Produção","Lotes, seriais e correções de fabricação",data.lots.length,"lotes cadastrados","violet"],
+ ["compras","Compras","Solicitações, fornecedores e peças pendentes",pending().length,"solicitações pendentes","amber"],
+ ["catalogo","Placas","Identificação, QR Code e rastreabilidade",data.boards.length,"placas cadastradas","cyan"]
+ ];
+ const supports=[["modelos","Modelos e peças","BOM e checklists padrão"],["historico","Histórico","Ordens concluídas"],["relatorios","Relatórios","Indicadores e exportações"],["config","Configurações","Backup e preferências"]];
+ const arrow='<svg class="module-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+ return hero("GESTÃO INTEGRADA","Painel de controle","Selecione um módulo para acessar a sua bancada.")+
+ '<section class="panel hub-overview"><div><small>Ordens abertas</small><b>'+open.length+'</b></div><div><small>Qualidade a verificar</small><b>'+needs+'</b></div><div><small>Itens com estoque baixo / zerado</small><b>'+low+'</b></div></section>'+
+ '<div class="section heading"><h2>Módulos principais</h2></div><div class="module-grid">'+cards.map(([v,t,desc,n,unit,color])=>'<button type="button" class="module-card module-'+color+'" data-v="'+v+'"><div class="module-top"><span class="module-icon">'+moduleIcon(v)+'</span>'+arrow+'</div><h2>'+esc(t)+'</h2><p>'+esc(desc)+'</p><div class="module-stat"><b>'+n+'</b><small>'+esc(unit)+'</small></div><span class="module-access">Acessar módulo</span></button>').join("")+'</div>'+
+ '<div class="section heading"><h2>Cadastros e administração</h2></div><div class="module-support">'+supports.map(([v,t,desc])=>'<button type="button" class="panel module-link" data-v="'+v+'"><span class="module-icon">'+moduleIcon(v)+'</span><span><strong>'+esc(t)+'</strong><small>'+esc(desc)+'</small></span>'+arrow+'</button>').join("")+'</div>';
+}
+function stockRows(){
+ const list=data.parts.filter(p=>(!stockFilter||stockStatus(p)===stockFilter)&&norm([p.name,p.code,stockEntry(p.id)?.location].join(" ")).includes(norm(stockQuery)));
+ return list.map(p=>{const e=stockEntry(p.id),n=e?stockBalance(p.id):null;
+ return '<article class="panel stock-card"><div class="heading"><div><h3>'+esc(p.name)+'</h3><small class="mono">'+esc(p.code)+'</small></div>'+stockBadge(p)+'</div><div class="stock-info"><div><small>Saldo</small><b>'+(n===null?"—":n+" un.")+'</b></div><div><small>Mínimo</small><b>'+(e?e.min+" un.":"—")+'</b></div><div><small>Localização</small><b>'+esc(e?.location||"—")+'</b></div></div><div class="bar">'+(e?btn("Entrada","stockin",p.id,"primary")+btn("Saída","stockout",p.id)+btn("Conferir / ajustar","stockadjust",p.id)+btn("Editar","stocksetup",p.id)+btn("Movimentos","stockhistory",p.id):btn("Ativar controle","stocksetup",p.id,"primary"))+'</div></article>';
+ }).join("")||empty("Nenhum componente encontrado.");
+}
+function stockScreen(){
+ const controlled=stockControlled(),low=stockLow();
+ return hero("SUPRIMENTOS","Estoque","Controle físico dos componentes em unidades. Cadastros e movimentações são locais.",btn("+ Componente","stocknew","","primary")+btn("Movimentações","stockall")+btn("Compras","stockpurchases"))+
+ '<div class="dashboard-metrics stock-metrics"><div class="metric"><small>Componentes cadastrados</small><b>'+data.parts.length+'</b></div><div class="metric"><small>Itens controlados</small><b>'+controlled.length+'</b></div><div class="metric"><small>Baixo ou zerado</small><b>'+low.length+'</b></div><div class="metric"><small>Unidades em estoque</small><b>'+controlled.reduce((n,p)=>n+stockBalance(p.id),0)+'</b></div></div>'+
+ '<div class="section panel"><h2>Placas e produtos</h2><p class="hint">Consulte a condição, localização e qualidade de cada placa no cadastro individual. Não confunda aprovação de qualidade com estoque físico disponível.</p><div class="bar">'+btn("Placas cadastradas","gotoboards")+btn("Lotes de produção","qcproduction")+'</div></div>'+
+ '<div class="section heading"><h2>Componentes</h2></div><div class="toolbar"><input id="stock-search" aria-label="Buscar componente" placeholder="Buscar nome, código ou localização" value="'+esc(stockQuery)+'"><select id="stock-filter" aria-label="Situação de estoque">'+opts([["","Todas as situações"],...pair(["Disponível","Estoque baixo","Sem estoque","Não controlado"])],stockFilter)+'</select></div><div id="stock-list" class="board-grid">'+stockRows()+'</div>'+
+ '<p class="hint">Entradas e saídas são registradas manualmente. Recebimentos de compras e consumo em OS ainda não alteram o saldo automaticamente.</p>';
+}
+function stockBind(){
+ const a=document.getElementById("stock-search"),f=document.getElementById("stock-filter");
+ if(a)a.oninput=()=>{stockQuery=a.value;document.getElementById("stock-list").innerHTML=stockRows()};
+ if(f)f.onchange=()=>{stockFilter=f.value;document.getElementById("stock-list").innerHTML=stockRows()};
+}
+function stockInt(v,max=1000000000){const n=Number(v);if(String(v).trim()===""||!Number.isSafeInteger(n)||n<0||n>max)throw Error("Informe uma quantidade inteira válida.");return n}
+function stockAppend(next,k,kind,qty,reason,responsible,os=""){
+ const before=stockBalance(k,next);
+ if(!next.inventory.some(x=>x.part===k)||!next.parts.some(x=>x.id===k))throw Error("Componente sem controle de estoque.");
+ if(!["Inicial","Entrada","Saída","Ajuste"].includes(kind)||!Number.isSafeInteger(qty)||qty<0||qty>1000000000||!reason.trim()||!responsible.trim())throw Error("Preencha os dados da movimentação.");
+ if(["Entrada","Saída"].includes(kind)&&qty===0)throw Error("Informe uma quantidade maior que zero.");
+ if(os&&!next.orders.some(o=>String(o.id)===String(os)))throw Error("OS inválida.");
+ const delta=kind==="Entrada"?qty:kind==="Saída"?-qty:qty-before;
+ const after=before+delta;
+ if(after<0||after>1000000000)throw Error("Saldo insuficiente ou fora do limite. Confira a quantidade.");
+ next.stockMovements.push({id:id(),part:k,kind,delta,before,after,reason:reason.trim(),responsible:responsible.trim(),os:String(os||""),date:isoNow()});
+}
+function stockNew(){
+ form("Cadastrar componente",field("Descrição",inp("name","","text","required maxlength=140"))+field("Código único",inp("code","","text","required maxlength=60"))+field("Localização",inp("location","","text","maxlength=100"))+field("Estoque mínimo (un.)",inp("min","0","number","required min=0 max=1000000000 step=1"))+field("Saldo inicial conferido (un.)",inp("qty","0","number","required min=0 max=1000000000 step=1"))+field("Responsável",inp("responsible","","text","required maxlength=100")),d=>{
+ if(!d.name.trim()||!d.code.trim()||!d.responsible.trim())throw Error("Informe descrição, código e responsável.");
+ if(data.parts.some(p=>norm(p.code)===norm(d.code)))throw Error("Código já cadastrado. Ative o estoque do componente existente.");
+ const k=id(),min=stockInt(d.min),qty=stockInt(d.qty);
+ qcWrite(next=>{next.parts.push({id:k,name:d.name.trim(),code:d.code.trim(),offers:[]});next.inventory.push({part:k,min,location:d.location.trim(),createdAt:isoNow()});stockAppend(next,k,"Inicial",qty,"Cadastro e contagem inicial",d.responsible)});
+ stockQuery="";stockFilter="";view="estoque";notice("Componente cadastrado.");
+ },null,"Cadastrar");
+}
+function stockSetup(p){
+ const e=stockEntry(p.id);
+ form(e?"Editar controle de estoque":"Ativar controle de estoque",'<p class="hint">'+esc(p.name)+" · "+esc(p.code)+'</p>'+field("Localização física",inp("location",e?.location||"","text","maxlength=100"))+field("Estoque mínimo (un.)",inp("min",e?.min??0,"number","required min=0 max=1000000000 step=1"))+(e?"":field("Saldo inicial conferido (un.)",inp("qty","","number","required min=0 max=1000000000 step=1"))+field("Responsável",inp("responsible","","text","required maxlength=100"))),d=>{
+ const min=stockInt(d.min);
+ qcWrite(next=>{const row=next.inventory.find(x=>x.part===p.id);if(row){row.min=min;row.location=d.location.trim()}else{next.inventory.push({part:p.id,min,location:d.location.trim(),createdAt:isoNow()});stockAppend(next,p.id,"Inicial",stockInt(d.qty),"Contagem inicial",d.responsible)}});
+ notice(e?"Controle atualizado.":"Controle de estoque ativado.");
+ },null,"Salvar");
+}
+function stockMovement(p,kind){
+ if(!stockEntry(p.id))throw Error("Ative o controle de estoque primeiro.");
+ const current=stockBalance(p.id);
+ form(kind+" de estoque",'<p class="hint">'+esc(p.name)+' · Saldo atual: '+current+' un.</p>'+field(kind==="Ajuste"?"Quantidade física conferida (novo saldo)":"Quantidade (un.)",inp("qty",kind==="Ajuste"?current:"","number","required min="+(kind==="Ajuste"?0:1)+" max=1000000000 step=1"))+field("Motivo / referência",inp("reason","","text","required maxlength=200"))+field("Responsável",inp("responsible","","text","required maxlength=100"))+field("OS vinculada (opcional)",sel("os",[["","Sem OS"],...data.orders.map(o=>[String(o.id),orderNo(o.id)+" · Placa "+o.board])],"")),d=>{
+ const qty=stockInt(d.qty);qcWrite(next=>stockAppend(next,p.id,kind,qty,d.reason,d.responsible,d.os));notice("Movimentação registrada.");
+ },null,"Confirmar");
+}
+function stockHistory(k=""){
+ const rows=data.stockMovements.filter(x=>!k||x.part===k).slice().reverse();
+ form(k?"Movimentações · "+part(k).name:"Movimentações de estoque",'<p class="hint">Exibindo até 100 registros recentes. O CSV contém todo o histórico selecionado.</p><div class="stack">'+(rows.slice(0,100).map(x=>'<article class="panel"><div class="heading"><strong>'+esc(x.kind)+' · '+esc(part(x.part).code)+'</strong><b>'+ (x.delta>0?"+":"")+x.delta+' un.</b></div><small>'+esc(formatDate(x.date))+' · '+esc(x.responsible)+'</small><p>'+esc(x.reason)+'</p><p>Saldo: '+x.before+' → '+x.after+(x.os?" · "+esc(orderNo(x.os)):"")+'</p></article>').join("")||empty("Nenhuma movimentação."))+'</div>',()=>{exportCSV("bancada-estoque-"+todayLocal()+".csv",[["Data","Código","Componente","Operação","Variação","Saldo anterior","Saldo final","Motivo","Responsável","OS"],...rows.map(x=>[x.date,part(x.part).code,part(x.part).name,x.kind,x.delta,x.before,x.after,x.reason,x.responsible,x.os?orderNo(x.os):""])]);return false},null,"Exportar CSV");
+}
+function stockCheck(d){
+ const fail=()=>{throw Error("Dados de estoque inválidos no backup.")};
+ if(!Array.isArray(d.inventory)||!Array.isArray(d.stockMovements))fail();
+ const parts=new Set(d.parts.map(p=>p.id)),keys=new Set(),balances=new Map(),moves=new Set();
+ for(const e of d.inventory){if(!e||!parts.has(e.part)||keys.has(e.part)||!Number.isSafeInteger(e.min)||e.min<0||e.min>1000000000||typeof e.location!=="string")fail();keys.add(e.part);balances.set(e.part,0)}
+ for(const m of d.stockMovements){if(!m||typeof m.id!=="string"||moves.has(m.id)||!keys.has(m.part)||!["Inicial","Entrada","Saída","Ajuste"].includes(m.kind)||!Number.isSafeInteger(m.delta)||m.before!==balances.get(m.part)||m.after!==m.before+m.delta||m.after<0||m.after>1000000000||typeof m.reason!=="string"||typeof m.responsible!=="string"||typeof m.date!=="string"||typeof m.os!=="string"||(m.os&&!d.orders.some(o=>String(o.id)===m.os)))fail();if(m.kind==="Entrada"&&m.delta<=0||m.kind==="Saída"&&m.delta>=0)fail();moves.add(m.id);balances.set(m.part,m.after)}
+ return d;
+}
+function stockAction(a,x){try{switch(a){case "stocknew":stockNew();break;case "stocksetup":stockSetup(part(x));break;case "stockin":stockMovement(part(x),"Entrada");break;case "stockout":stockMovement(part(x),"Saída");break;case "stockadjust":stockMovement(part(x),"Ajuste");break;case "stockhistory":stockHistory(x);break;case "stockall":stockHistory();break;case "stockhome":go("estoque");break;case "stockpurchases":go("compras");break}}catch(e){notice(e.message)}}
 
 </script>
 <script>
@@ -638,7 +767,7 @@ const field=(t,el,h="")=>`<label class="field">${esc(t)}${el}${h?`<small>${esc(h
 const empty=t=>`<div class="empty">${esc(t)}</div>`;
 function hero(k,title,desc,actions=""){return `<section class="hero"><div><div class="kicker">${esc(k)}</div><h1>${esc(title)}</h1><p>${esc(desc)}</p></div><div class="bar">${actions}</div></section>`}
 function table(head,rows,min=540){return `<div class="scroll" tabindex="0" role="region" aria-label="Tabela com rolagem lateral"><table style="min-width:${min}px"><thead><tr>${head.map(s=>`<th scope="col">${esc(s)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(s=>`<td>${s}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
-function go(v){view=v;query="";laneFilter="";exactBoard="";catId=null;boardQuery="";boardFilter="";priorityFilter="";if(v==="producao")lotFocus="";if(v==="qualidade"){qcBoard="";qcOS=null}render();window.scrollTo(0,0)}
+function go(v){view=v;query="";laneFilter="";exactBoard="";catId=null;boardQuery="";boardFilter="";priorityFilter="";if(v==="producao")lotFocus="";if(v==="qualidade"){qcBoard="";qcOS=null}if(v==="estoque"){stockQuery="";stockFilter=""}render();window.scrollTo(0,0)}
 function openOrder(x){osId=x;view="ordem";tab="analise";render();window.scrollTo(0,0)}
 function form(title,fields,handler,after=null,submit="Salvar"){
  if(modal.open)modal.close();
@@ -776,7 +905,7 @@ function consolidate(rows){
 function chosen(){return pending().filter(r=>selected.has(String(r.o.id)))}
 function purchases(){
  const rows=pending(), ids=[...new Set(rows.map(r=>String(r.o.id)))], filtered=chosen(), groups=consolidate(filtered);
- return hero("SUPRIMENTOS","Compras","Selecione as ordens para montar uma compra conjunta.")+
+ return hero("SUPRIMENTOS","Compras","Selecione as ordens para montar uma compra conjunta.",btn("Consultar estoque","stockhome"))+
  (ids.length?`<div class="panel"><div class="heading"><h2>Ordens com peças pendentes</h2>${btn("Selecionar todas","selectall")}</div><div class="bar">${ids.map(n=>`<label class="check"><input type="checkbox" data-pick="${n}" ${selected.has(n)?"checked":""}> Placa ${esc(order(n).board)} <span class="mono">(${orderNo(n)})</span></label>`).join("")}</div></div>`:empty("Nenhuma peça pendente."))+
  `<div class="section heading"><h2>Lista consolidada</h2><div class="bar">${groups.length?btn("Imprimir / Salvar PDF","pdf","","primary"):''}</div></div>`+
  (groups.length?table(["Componente","Oferta escolhida","Qtde.","Placas"],groups.map(g=>[`<strong>${esc(g.p.name)}</strong><br><small>${esc(g.p.code)}</small>`,`${esc(g.a.seller)} · ${esc(g.a.sku||"—")}<br>${link(g.a.url)}`,g.qty,esc([...g.boards].join(", "))])):empty("Selecione pelo menos uma ordem com pedido pendente."))+
@@ -806,10 +935,10 @@ function modelsScreen(){
  `<div class="heading"><h2>Modelos e revisões</h2></div><div class="stack">${data.models.map(m=>`<div class="panel heading"><div><h3>${esc(m.name)}</h3><small>${esc(m.rev)} · ${m.bom.length} referência(s)</small></div><div class="bar">${btn("Ver BOM","model",m.id)}${btn("Checklist qualidade","qctemplate",m.id)}</div></div>`).join("")||empty("Nenhum modelo cadastrado.")}</div>
  <div class="section heading"><h2>Catálogo de componentes</h2></div>${data.parts.length?table(["Componente","Código","Ofertas"],data.parts.map(p=>[esc(p.name),esc(p.code),btn(p.offers.length+" oferta(s)","part",p.id)]),360):empty("Nenhum componente cadastrado.")}`;
 }
-function dashboard(){
+function maintenanceDashboard(){
  const opened=data.orders.filter(o=>o.status!=="Finalizada"),done=data.orders.length-opened.length;
  const stats=[["Placas cadastradas",data.boards.length,"catalogo"],["Ordens abertas",opened.length,"fila"],["Aguardando peças",opened.filter(o=>o.status==="Aguardando peça").length,"compras"],["Reparos concluídos",done,"historico"]];
- return hero("MANUTENÇÃO","Visão geral","Acompanhe os indicadores da sua bancada.",btn("+ Abrir ordem","neworder","","primary")+btn("+ Placa","newboard")+btn("Produção","qcproduction")+btn("Qualidade","qcquality"))+
+ return hero("MANUTENÇÃO","Painel de manutenção","Acompanhe as ordens, prioridades e reparos.",btn("+ Abrir ordem","neworder","","primary")+btn("Ordens de serviço","gotofila")+btn("Histórico","archive"))+
  `<div class="dashboard-metrics">${stats.map(([t,n,v])=>`<button class="metric" data-v="${v}"><small>${esc(t)}</small><b>${n}</b></button>`).join("")}</div>
  <div class="grid section"><section class="panel"><div class="heading"><h2>Ordens em andamento</h2></div>${lanes.map(l=>{const n=opened.filter(o=>laneOf(o.status)===l.key).length;return `<div class="spaced dashboard-stage stage-${esc(l.key)}"><div class="heading"><small><span class="stage-dot" aria-hidden="true"></span>${esc(l.title)}</small><strong>${n}</strong></div><div class="progress" role="progressbar" aria-label="${esc(l.title)}" aria-valuemin="0" aria-valuemax="${Math.max(1,opened.length)}" aria-valuenow="${n}"><span style="width:${opened.length?n/opened.length*100:0}%"></span></div></div>`}).join("")}</section>
  <section class="panel"><h2>Indicadores</h2><div class="metrics section"><div class="metric"><small>Concluídas / total</small><b>${data.orders.length?Math.round(done/data.orders.length*100):0}%</b></div><div class="metric"><small>Urgentes</small><b>${opened.filter(o=>priorityOf(o)==="Urgente").length}</b></div><div class="metric"><small>Vencidas</small><b>${opened.filter(overdue).length}</b></div></div><p class="hint">Os indicadores refletem os registros deste navegador.</p></section></div>
@@ -851,8 +980,8 @@ function initMobileMenu(){
 function render(){
  const current=view==="ordem"?"fila":view;
  document.querySelectorAll("nav button[data-v]").forEach(b=>{if(b.dataset.v===current)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
- const more=document.getElementById("mobile-more");if(more){if(["producao","qualidade","modelos","historico","relatorios","config"].includes(current))more.setAttribute("aria-current","page");else more.removeAttribute("aria-current")}
- const pages={dashboard,producao:productionScreen,qualidade:qualityScreen,compras:purchases,catalogo:catalog,modelos:modelsScreen,relatorios:reportScreen,config:settingsScreen,ordem:orderScreen,fila:()=>queue(false),historico:()=>queue(true)};
+ const more=document.getElementById("mobile-more");if(more){if(["manutencao","estoque","producao","qualidade","modelos","historico","relatorios","config"].includes(current))more.setAttribute("aria-current","page");else more.removeAttribute("aria-current")}
+ const pages={dashboard,manutencao:maintenanceDashboard,estoque:stockScreen,producao:productionScreen,qualidade:qualityScreen,compras:purchases,catalogo:catalog,modelos:modelsScreen,relatorios:reportScreen,config:settingsScreen,ordem:orderScreen,fila:()=>queue(false),historico:()=>queue(true)};
  app.innerHTML=(pages[view]||dashboard)()+`<p class="footer">${local?"Armazenamento local · Dados deste navegador.":"Dados temporários · Exporte um backup antes de fechar."}</p>`;
  const search=document.getElementById("search");
  if(search)search.oninput=()=>{if(search.value!==exactBoard)exactBoard="";query=search.value;updateQueue()};
@@ -860,6 +989,7 @@ function render(){
  const bs=document.getElementById("board-search");if(bs)bs.oninput=()=>{boardQuery=bs.value;document.getElementById("board-list").innerHTML=boardCards()};
  const bf=document.getElementById("board-filter");if(bf)bf.onchange=()=>{boardFilter=bf.value;document.getElementById("board-list").innerHTML=boardCards()};
  qcBind();
+ stockBind();
 }
 function log(o,text){o.notes.push({date:date(),text})}
 function addOffer(p,after){
@@ -1062,6 +1192,7 @@ document.addEventListener("click",e=>{
  if(t.dataset.v){closeMobileMenu();go(t.dataset.v);return}
  const {a,x}=t.dataset,o=order(osId);
  if(a?.startsWith("qc")){qcAction(a,x);return}
+ if(a?.startsWith("stock")){stockAction(a,x);return}
  const findReq=()=>o.parts.find(i=>i.id===x);
  switch(a){
  case "close":modal.close();break;
