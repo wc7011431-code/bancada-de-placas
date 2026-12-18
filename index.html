@@ -359,10 +359,58 @@ body{overscroll-behavior-y:none}
 @media screen and (max-width:1000px){.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media screen and (max-width:760px){.hub-overview{gap:5px;padding:12px 7px}.hub-overview>div{padding:0 5px}.hub-overview small{font-size:11px;line-height:1.3}.hub-overview b{font-size:23px}.module-grid{gap:9px}.module-card{padding:12px;gap:5px}.module-card h2{font-size:17px}.module-icon{width:39px;height:39px}.module-card p{font-size:12px;min-height:51px}.module-stat{gap:5px}.module-stat b{font-size:22px}.module-stat small{font-size:11px}.module-support{grid-template-columns:1fr}.stock-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media screen and (max-width:340px){.module-grid{grid-template-columns:1fr}.module-card p{min-height:0}}
+
+/* Central de módulos — acesso direto em qualquer tamanho de tela. */
+@media screen{
+ .home-brand{border:0;background:none;color:inherit;padding:0;text-align:left;min-height:44px;border-radius:8px}
+ body[data-view="dashboard"] .desktop-nav,body[data-view="dashboard"] .mobile-nav{display:none!important}
+ body[data-view="dashboard"] .layout{display:block;max-width:1320px;padding:32px 24px 32px}
+ body[data-view="dashboard"] main{max-width:none;margin:0}
+ .launcher-head{margin:0 0 24px}
+ .launcher-head h1{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.035em;line-height:1.15}
+ .launcher-head p{color:var(--muted);font-size:14px;margin-top:6px}
+ .launcher-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ .launcher-tile{position:relative;display:flex;align-items:center;gap:12px;min-width:0;min-height:106px;padding:16px 13px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);box-shadow:var(--shadow);text-align:left;transition:transform .15s,border-color .15s,box-shadow .15s}
+ .launcher-tile:hover{border-color:var(--mod);box-shadow:0 5px 16px #0000000d;transform:translateY(-2px)}
+ .launcher-tile:active{transform:translateY(0);background:var(--subtle)}
+ .launcher-tile .module-icon{width:48px;height:48px;border-radius:12px}
+ .launcher-tile .module-icon svg{width:25px;height:25px}
+ .launcher-copy{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+ .launcher-copy strong{font-size:15px;font-weight:730;line-height:1.2;overflow-wrap:break-word}
+ .launcher-copy small{font-size:12px;line-height:1.35;color:var(--muted);overflow-wrap:break-word}
+ .launcher-tile .module-arrow{width:15px;height:15px;color:var(--mod);margin-left:auto}
+ .module-slate{--mod:#475569;--mod-bg:#e2e8f0}
+ :root[data-theme="dark"] .module-slate{--mod:#cbd5e1;--mod-bg:#29374c}
+ .module-pink{--mod:#be185d;--mod-bg:#fce7f3}
+ :root[data-theme="dark"] .module-pink{--mod:#f9a8d4;--mod-bg:#48283e}
+ @media(prefers-reduced-motion:reduce){.launcher-tile{transition:none}.launcher-tile:hover{transform:none}}
+}
+@media screen and (max-width:1120px){.launcher-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media screen and (max-width:800px){.launcher-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:760px){
+ body[data-view="dashboard"] .layout{padding:22px 14px calc(28px + env(safe-area-inset-bottom,0px))}
+ .launcher-head{margin-bottom:17px}
+ .launcher-grid{gap:10px}
+ .launcher-tile{min-height:100px;padding:12px;gap:10px}
+ .launcher-tile .module-icon{width:42px;height:42px}
+ .launcher-tile .module-icon svg{width:23px;height:23px}
+ body[data-view="dashboard"] .pwa-offer,body[data-view="dashboard"] .toast{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+}
+@media screen and (max-width:530px){
+ .launcher-tile{min-height:116px;flex-direction:column;align-items:flex-start;gap:8px;padding:10px 12px}
+ .launcher-tile .module-icon{width:36px;height:36px;border-radius:9px}
+ .launcher-tile .module-icon svg{width:21px;height:21px}
+ .launcher-tile .module-arrow{position:absolute;top:20px;right:12px}
+ .launcher-copy{gap:3px;flex:0 1 auto}
+ .launcher-copy strong{font-size:14px}
+ .launcher-copy small{font-size:11px}
+}
+@media screen and (max-width:300px){.launcher-grid{grid-template-columns:1fr}.launcher-tile{flex-direction:row;align-items:center;min-height:74px}.launcher-tile .module-arrow{position:static}}
+
 </style>
 </head>
 <body>
-<header><div class="inner"><div class="brand"><span class="mark" aria-hidden="true">B</span>Bancada</div><div class="header-controls"><button type="button" id="pwa-install" class="btn primary pwa-install" hidden title="Instalar aplicativo" aria-label="Instalar aplicativo"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Instalar app</span></button><span class="demo">Demonstração</span><div class="theme-switch" role="group" aria-label="Tema visual"><button type="button" data-theme-choice="light" aria-pressed="true" title="Tema claro"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Claro</button><button type="button" data-theme-choice="dark" aria-pressed="false" title="Tema escuro"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/></svg>Escuro</button></div></div></div></header>
+<header><div class="inner"><button type="button" class="brand home-brand" data-v="dashboard" aria-label="Voltar ao painel de controle" title="Painel de controle"><span class="mark" aria-hidden="true">B</span>Bancada</button><div class="header-controls"><button type="button" id="pwa-install" class="btn primary pwa-install" hidden title="Instalar aplicativo" aria-label="Instalar aplicativo"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Instalar app</span></button><span class="demo">Demonstração</span><div class="theme-switch" role="group" aria-label="Tema visual"><button type="button" data-theme-choice="light" aria-pressed="true" title="Tema claro"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Claro</button><button type="button" data-theme-choice="dark" aria-pressed="false" title="Tema escuro"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/></svg>Escuro</button></div></div></div></header>
 <aside id="pwa-offer" class="pwa-offer" aria-label="Instalar Bancada de Placas" hidden><div class="pwa-offer-head"><img src="/icon-192.png" alt="" width="48" height="48"><div><h3>Instale o Bancada de Placas</h3><p>Tenha o aplicativo na tela inicial e acesse seus registros até sem internet.</p></div></div><p id="pwa-help" class="hint" role="status" hidden></p><div class="pwa-offer-actions"><button type="button" class="btn ghost" id="pwa-dismiss">Agora não</button><button type="button" class="btn primary" id="pwa-accept">Instalar agora</button></div></aside>
 <div class="layout">
 <nav class="desktop-nav" aria-label="Menu principal"><button type="button" data-v="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Painel de controle</span></button><button type="button" data-v="manutencao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6a5 5 0 0 0-6 6L3 17a2.8 2.8 0 0 0 4 4l5-5a5 5 0 0 0 6-6l-3 3-4-4 3-3Z"/></svg><span>Manutenção</span></button><button type="button" data-v="estoque"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10M7 5l10 4"/></svg><span>Estoque</span></button><button type="button" data-v="producao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l6 4V7l6 4V3h5v18ZM7 17h2m4 0h2"/></svg><span>Produção</span></button><button type="button" data-v="qualidade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6l8-4Z"/><path d="m8 12 3 3 5-6"/></svg><span>Qualidade</span></button><button type="button" data-v="fila"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4"/></svg><span>Ordens</span></button><button type="button" data-v="catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><span>Placas</span></button><button type="button" data-v="modelos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Modelos e peças</span></button><button type="button" data-v="compras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Compras</span></button><button type="button" data-v="historico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 3 7M3 4v8h8M12 7v5l4 2"/></svg><span>Histórico</span></button><button type="button" data-v="relatorios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V6m5 10V9"/></svg><span>Relatórios</span></button><button type="button" data-v="config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.4-2 .9-2.2-1.2-2.1 2.1 1.2 2.2-.9 2L1 12l.4 2.9 2.5.6.9 2-1.2 2.2 2.1 2.1 2.2-1.2 2 .9L10 24m4-21 .6 2.4 2 .9 2.2-1.2 2.1 2.1-1.2 2.2.9 2L23 12l-.4 2.9-2.5.6-.9 2 1.2 2.2-2.1 2.1-2.2-1.2-2 .9L14 24" transform="translate(1 0) scale(.92 .88)"/></svg><span>Configurações</span></button></nav>
@@ -576,25 +624,25 @@ const stockControlled=()=>data.parts.filter(p=>stockEntry(p.id));
 const stockLow=()=>stockControlled().filter(p=>["Sem estoque","Estoque baixo"].includes(stockStatus(p)));
 function stockBadge(p){const t=stockStatus(p);return '<span class="tag '+(t==="Sem estoque"?"fail":t==="Estoque baixo"?"wait":t==="Disponível"?"ok":"")+'">'+esc(t)+'</span>'}
 function moduleIcon(k){
- const paths={manutencao:'<path d="M14 6a5 5 0 0 0-6 6L3 17a2.8 2.8 0 0 0 4 4l5-5a5 5 0 0 0 6-6l-3 3-4-4 3-3Z"/>',qualidade:'<path d="m12 3 8 4v5c0 5-8 9-8 9s-8-4-8-9V7l8-4Z"/><path d="m8 12 3 3 5-5"/>',producao:'<path d="M3 21V9l6 4V7l6 4V3h5v18ZM7 17h2m4 0h2"/>',estoque:'<path d="m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10M7 5l10 4"/>',compras:'<path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>',catalogo:'<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>',modelos:'<path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/>',historico:'<path d="M3 12a9 9 0 1 1 3 7M3 4v8h8M12 7v5l4 2"/>',relatorios:'<path d="M3 3v18h18M8 16v-5m5 5V6m5 10V9"/>',config:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="7"/>'};
+ const paths={fila:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4"/>',manutencao:'<path d="M14 6a5 5 0 0 0-6 6L3 17a2.8 2.8 0 0 0 4 4l5-5a5 5 0 0 0 6-6l-3 3-4-4 3-3Z"/>',qualidade:'<path d="m12 3 8 4v5c0 5-8 9-8 9s-8-4-8-9V7l8-4Z"/><path d="m8 12 3 3 5-5"/>',producao:'<path d="M3 21V9l6 4V7l6 4V3h5v18ZM7 17h2m4 0h2"/>',estoque:'<path d="m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10M7 5l10 4"/>',compras:'<path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>',catalogo:'<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>',modelos:'<path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/>',historico:'<path d="M3 12a9 9 0 1 1 3 7M3 4v8h8M12 7v5l4 2"/>',relatorios:'<path d="M3 3v18h18M8 16v-5m5 5V6m5 10V9"/>',config:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="7"/>'};
  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[k]||paths.catalogo)+'</svg>'
 }
 function dashboard(){
- const open=data.orders.filter(o=>o.status!=="Finalizada"),approved=data.boards.filter(b=>qState(b)==="Aprovada").length,needs=data.boards.filter(b=>qState(b)!=="Aprovada").length,low=stockLow().length;
- const cards=[
- ["qualidade","Qualidade","Checklists, testes, vídeos e certificados",approved,"placas aprovadas","green"],
- ["manutencao","Manutenção","Ordens de serviço, diagnósticos e reparos",open.length,"ordens abertas","blue"],
- ["estoque","Estoque","Componentes, entradas, saídas e saldo mínimo",stockControlled().length,"itens controlados","orange"],
- ["producao","Produção","Lotes, seriais e correções de fabricação",data.lots.length,"lotes cadastrados","violet"],
- ["compras","Compras","Solicitações, fornecedores e peças pendentes",pending().length,"solicitações pendentes","amber"],
- ["catalogo","Placas","Identificação, QR Code e rastreabilidade",data.boards.length,"placas cadastradas","cyan"]
+ const modules=[
+  ["qualidade","Qualidade","Testes e liberação","green"],
+  ["manutencao","Manutenção","Diagnóstico e reparo","blue"],
+  ["estoque","Estoque","Controle de componentes","orange"],
+  ["producao","Produção","Lotes e números de série","violet"],
+  ["catalogo","Placas","Cadastro e rastreabilidade","cyan"],
+  ["fila","Ordens de serviço","Acompanhar serviços","blue"],
+  ["compras","Compras","Peças e fornecedores","amber"],
+  ["modelos","Modelos e peças","Cadastros e listas de materiais","slate"],
+  ["historico","Histórico","Serviços concluídos","slate"],
+  ["relatorios","Relatórios","Indicadores e exportações","pink"],
+  ["config","Configurações","Preferências e backup","slate"]
  ];
- const supports=[["modelos","Modelos e peças","BOM e checklists padrão"],["historico","Histórico","Ordens concluídas"],["relatorios","Relatórios","Indicadores e exportações"],["config","Configurações","Backup e preferências"]];
- const arrow='<svg class="module-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
- return hero("GESTÃO INTEGRADA","Painel de controle","Selecione um módulo para acessar a sua bancada.")+
- '<section class="panel hub-overview"><div><small>Ordens abertas</small><b>'+open.length+'</b></div><div><small>Qualidade a verificar</small><b>'+needs+'</b></div><div><small>Itens com estoque baixo / zerado</small><b>'+low+'</b></div></section>'+
- '<div class="section heading"><h2>Módulos principais</h2></div><div class="module-grid">'+cards.map(([v,t,desc,n,unit,color])=>'<button type="button" class="module-card module-'+color+'" data-v="'+v+'"><div class="module-top"><span class="module-icon">'+moduleIcon(v)+'</span>'+arrow+'</div><h2>'+esc(t)+'</h2><p>'+esc(desc)+'</p><div class="module-stat"><b>'+n+'</b><small>'+esc(unit)+'</small></div><span class="module-access">Acessar módulo</span></button>').join("")+'</div>'+
- '<div class="section heading"><h2>Cadastros e administração</h2></div><div class="module-support">'+supports.map(([v,t,desc])=>'<button type="button" class="panel module-link" data-v="'+v+'"><span class="module-icon">'+moduleIcon(v)+'</span><span><strong>'+esc(t)+'</strong><small>'+esc(desc)+'</small></span>'+arrow+'</button>').join("")+'</div>';
+ const arrow='<svg class="module-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+ return '<section class="launcher" aria-labelledby="launcher-title"><div class="launcher-head"><h1 id="launcher-title">Painel de controle</h1><p>Escolha um módulo para acessar.</p></div><div class="launcher-grid">'+modules.map(([v,t,desc,color])=>'<button type="button" class="launcher-tile module-'+color+'" data-v="'+v+'"><span class="module-icon">'+moduleIcon(v)+'</span><span class="launcher-copy"><strong>'+esc(t)+'</strong><small>'+esc(desc)+'</small></span>'+arrow+'</button>').join("")+'</div></section>';
 }
 function stockRows(){
  const list=data.parts.filter(p=>(!stockFilter||stockStatus(p)===stockFilter)&&norm([p.name,p.code,stockEntry(p.id)?.location].join(" ")).includes(norm(stockQuery)));
@@ -978,6 +1026,7 @@ function initMobileMenu(){
 }
 
 function render(){
+ document.body.dataset.view=view;
  const current=view==="ordem"?"fila":view;
  document.querySelectorAll("nav button[data-v]").forEach(b=>{if(b.dataset.v===current)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
  const more=document.getElementById("mobile-more");if(more){if(["manutencao","estoque","producao","qualidade","modelos","historico","relatorios","config"].includes(current))more.setAttribute("aria-current","page");else more.removeAttribute("aria-current")}
