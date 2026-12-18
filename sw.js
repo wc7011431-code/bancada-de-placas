@@ -1,4 +1,4 @@
-const CACHE="bancada-pwa-20261215-v2-quality";
+const CACHE="bancada-pwa-20261217-v3-launcher";
 const SHELL=["/","/index.html","/manifest.webmanifest","/icon-192.png","/icon-512.png","/apple-touch-icon.png"];
 self.addEventListener("install",event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(SHELL.map(url=>new Request(url,{cache:"reload"})));await self.skipWaiting()})()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith("bancada-pwa-")&&key!==CACHE)await caches.delete(key);await self.clients.claim()})()));
